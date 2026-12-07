@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dave Peñaranda</title>
+<meta name="description" content="Dave Peñaranda: researcher, writer and designer in Metro Manila. Work, history, skills and contact.">
+<meta property="og:title" content="Dave Peñaranda"><meta property="og:type" content="website"><meta property="og:image" content="https://vdpenaranda.github.io/assets/img/dave-portrait-newsprint.jpg">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%233a4a78%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27monospace%27 font-size=%2714%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EDP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts.css">
+<script>(()=>{let t=null;try{t=localStorage.getItem("dp-theme")}catch(e){};if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="night";if(t)document.documentElement.dataset.theme=t})()</script>
+
+<style>:root,[data-theme='paper']{--surface:#f4f1e8;--surface-raised:#fbfaf6;--ink:#17171c;--ink-muted:#5b5850;--line:#17171c;--line-soft:#c9c3b4;--titlebar:#3a4a78;--on-titlebar:#ffffff;--accent:#3a4a78;--select:#c97f62;--on-select:#17171c;--key:#ffff55;--on-key:#17171c;--danger:#a30000;--focus:#3a4a78;--aura-1:#bcc6ea;--aura-2:#c9dccf;--aura-3:#eedcab;--dot:#17171c26;--glass:#fbfaf6cc;--shadow-window:6px 6px 0 0 #17171c, 0 32px 64px -24px rgba(23, 23, 28, 0.28);--shadow-press:3px 3px 0 0 #17171c;--shadow-float:0 1px 0 0 rgba(255, 255, 255, 0.7) inset, 0 18px 40px -18px rgba(23, 23, 28, 0.3);}
+[data-theme='night']{--surface:#101014;--surface-raised:#18181e;--ink:#ebe8de;--ink-muted:#9d9a90;--line:#ebe8de;--line-soft:#3a3a44;--titlebar:#46568a;--on-titlebar:#ffffff;--accent:#a9b4dc;--select:#d98f72;--on-select:#101014;--key:#ffff55;--on-key:#101014;--danger:#ff6b6b;--focus:#ffff55;--aura-1:#1b2452;--aura-2:#11383a;--aura-3:#3a2f17;--dot:#ebe8de1f;--glass:#18181ecc;--shadow-window:6px 6px 0 0 #000000, 0 32px 64px -24px rgba(0, 0, 0, 0.6);--shadow-press:3px 3px 0 0 #000000;--shadow-float:0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.7);}
+:root{--space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;--space-7:112px;--radius-none:0px;--radius-sm:2px;--radius-full:999px;--measure:68ch;--page-max:1120px;--border-1:1px;--border-2:2px;--grain-opacity:0.09;--glass-blur:16px;--dot-pitch:24px;--font-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;--font-sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;--font-dot:"Doto", ui-monospace, monospace;}
+
+/* Dave Peñaranda — DOS × minimal components. Plain CSS, class prefix dp-. */
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 17px; line-height: 28px; -webkit-font-smoothing: antialiased; }
+.dp-stage { padding: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+.dp-mono { font-family: var(--font-mono); }
+.dp-label { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.dp-muted { color: var(--ink-muted); }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: var(--border-2) solid var(--focus); outline-offset: 2px; }
+
+/* Window: the main content box. 2px ink border, title bar, hard shadow. */
+.dp-window { background: var(--surface-raised); border: var(--border-2) solid var(--line); box-shadow: var(--shadow-window); max-width: 100%; }
+.dp-window__bar { display: flex; align-items: center; gap: var(--space-2); background: var(--titlebar); color: var(--on-titlebar); padding: 0 var(--space-2); height: 28px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.dp-window__bar::before { content: "[■]"; letter-spacing: 0; }
+.dp-window__title { flex: 1; text-align: center; }
+.dp-window__title::before, .dp-window__title::after { content: " ═══ "; white-space: pre; opacity: .7; }
+.dp-window__meta { opacity: .85; }
+.dp-window__body { padding: var(--space-4); }
+
+/* Panel: quieter grouping. 1px border with the label sitting on the top edge. */
+.dp-panel { position: relative; border: var(--border-1) solid var(--line); padding: var(--space-4) var(--space-4) var(--space-3); margin-top: 8px; }
+.dp-panel__label { position: absolute; top: -9px; left: var(--space-3); padding: 0 var(--space-2); background: var(--surface); font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; }
+.dp-panel--raised .dp-panel__label { background: var(--surface-raised); }
+
+/* Buttons */
+.dp-btn { font-family: var(--font-mono); font-size: 14px; font-weight: 500; line-height: 20px; padding: var(--space-2) var(--space-3); border: var(--border-2) solid var(--line); border-radius: var(--radius-none); background: var(--surface-raised); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-flex; gap: var(--space-2); align-items: center; box-shadow: var(--shadow-press); transition: transform 60ms steps(1), box-shadow 60ms steps(1); }
+.dp-btn:active { transform: translate(3px, 3px); box-shadow: none; }
+.dp-btn--primary { background: var(--titlebar); color: var(--on-titlebar); }
+.dp-btn--quiet { border-color: transparent; box-shadow: none; background: transparent; padding-left: 0; padding-right: 0; color: var(--accent); }
+.dp-btn--quiet::before { content: "["; color: var(--ink-muted); }
+.dp-btn--quiet::after { content: "]"; color: var(--ink-muted); }
+.dp-btn--quiet:hover { background: var(--select); color: var(--on-select); }
+.dp-btn u, .dp-menu u { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Menu bar (nav) */
+.dp-menu { display: flex; align-items: stretch; gap: 0; background: var(--surface-raised); border-bottom: var(--border-2) solid var(--line); font-family: var(--font-mono); font-size: 14px; line-height: 20px; }
+.dp-menu__brand { padding: var(--space-2) var(--space-3); font-weight: 600; border-right: var(--border-2) solid var(--line); }
+.dp-menu__item { padding: var(--space-2) var(--space-3); color: var(--ink); text-decoration: none; }
+.dp-menu__item u { color: var(--accent); }
+.dp-menu__item:hover, .dp-menu__item[aria-current="page"] { background: var(--select); color: var(--on-select); }
+.dp-menu__item:hover u, .dp-menu__item[aria-current="page"] u { color: inherit; }
+.dp-menu__spacer { flex: 1; }
+.dp-menu__status { padding: var(--space-2) var(--space-3); color: var(--ink-muted); display: inline-flex; align-items: center; gap: var(--space-2); }
+.dp-dot { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--select); display: inline-block; }
+
+/* Key hints / status bar */
+.dp-keys { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; font-family: var(--font-mono); font-size: 13px; line-height: 20px; padding: var(--space-2) var(--space-3); border-top: var(--border-1) solid var(--line); background: var(--surface-raised); }
+.dp-key { display: inline-flex; align-items: center; gap: var(--space-1); }
+.dp-kbd { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 600; background: var(--key); color: var(--on-key); padding: 1px 6px; border-radius: var(--radius-sm); }
+
+/* Skill tags: a checklist, not chips */
+.dp-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-family: var(--font-mono); font-size: 14px; line-height: 20px; }
+.dp-tag::before { content: "[■] "; color: var(--accent); white-space: pre; }
+.dp-tag--off::before { content: "[ ] "; color: var(--ink-muted); }
+
+/* Hero */
+.dp-hero { max-width: var(--page-max); padding: var(--space-6) var(--space-4) var(--space-5); }
+.dp-hero__prompt { font-family: var(--font-mono); font-size: 14px; color: var(--ink-muted); margin: 0 0 var(--space-3); }
+.dp-hero__prompt b { color: var(--ink); font-weight: 500; }
+.dp-cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: var(--ink); animation: dp-blink 1.06s steps(1) infinite; }
+@keyframes dp-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dp-cursor { animation: none; } }
+.dp-hero__name { font-family: var(--font-mono); font-size: 64px; line-height: 68px; font-weight: 600; letter-spacing: -.02em; margin: 0; }
+.dp-hero__role { font-family: var(--font-mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: var(--space-3) 0 var(--space-5); }
+.dp-hero__role span { color: var(--ink-muted); }
+.dp-hero__text { max-width: calc(100% - 520px); }
+.dp-hero__lead { font-size: 20px; line-height: 32px; max-width: 56ch; margin: 0 0 var(--space-5); }
+.dp-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+
+/* Section */
+.dp-section { max-width: var(--page-max); padding: var(--space-5) var(--space-4); }
+.dp-section__head { display: flex; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-4); border-bottom: var(--border-1) solid var(--line-soft); padding-bottom: var(--space-2); }
+.dp-section__num { font-family: var(--font-mono); font-size: 14px; color: var(--ink-muted); }
+.dp-section__title { font-family: var(--font-mono); font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: -.01em; margin: 0; }
+.dp-dir { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 14px; line-height: 20px; }
+.dp-dir th { text-align: left; font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); padding: 0 var(--space-3) var(--space-2) 0; border-bottom: var(--border-1) solid var(--line); }
+.dp-dir td { padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: var(--border-1) solid var(--line-soft); vertical-align: top; }
+.dp-dir tr[aria-selected="true"] td { background: var(--select); color: var(--on-select); }
+.dp-dir tr[aria-selected="true"] td:first-child { padding-left: var(--space-2); }
+.dp-dir .dp-muted { white-space: nowrap; }
+.dp-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.dp-h2 { font-family: var(--font-mono); font-size: 22px; line-height: 32px; font-weight: 600; margin: 0; }
+.dp-list { margin: var(--space-3) 0 0; padding-left: 0; list-style: none; font-size: 15px; line-height: 24px; }
+.dp-list li { padding-left: 2ch; text-indent: -2ch; margin-bottom: var(--space-2); }
+.dp-list li::before { content: "› "; font-family: var(--font-mono); color: var(--accent); }
+
+/* ───── v2: texture, muted gradients, micrographics, floating ───── */
+
+/* Canvas: the page background. Muted aura gradients + dot-matrix grid + tactile grain. */
+.dp-canvas { position: relative; isolation: isolate; overflow: hidden;
+  background:
+    radial-gradient(circle, var(--dot) 1px, transparent 1.5px) 0 0 / var(--dot-pitch) var(--dot-pitch),
+    radial-gradient(55% 60% at 12% 8%, var(--aura-1), transparent 70%),
+    radial-gradient(45% 55% at 88% 22%, var(--aura-3), transparent 72%),
+    radial-gradient(60% 55% at 62% 100%, var(--aura-2), transparent 70%),
+    var(--surface); }
+.dp-canvas::after { content: ""; position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: var(--grain-opacity); mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+[data-theme="night"] .dp-canvas::after { mix-blend-mode: screen; filter: invert(1); opacity: calc(var(--grain-opacity) * .7); }
+/* One canvas for the whole page: wrap every section in .dp-canvas--page. The dot grid and grain scroll with the content;
+   the aura gradients sit on a fixed layer, so the light stays put and there are no seams between sections. */
+.dp-canvas--page { background: radial-gradient(circle, var(--dot) 1px, transparent 1.5px) 0 0 / var(--dot-pitch) var(--dot-pitch), var(--surface); overflow: clip; }
+.dp-canvas--page::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(55% 60% at 12% 8%, var(--aura-1), transparent 70%),
+    radial-gradient(45% 55% at 88% 22%, var(--aura-3), transparent 72%),
+    radial-gradient(60% 55% at 62% 100%, var(--aura-2), transparent 70%); }
+.dp-canvas--page .dp-canvas { background: none; overflow: visible; }
+.dp-canvas--page .dp-canvas::after { content: none; }
+
+/* Glass: floating translucent surface */
+.dp-glass { background: var(--glass); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2); backdrop-filter: blur(var(--glass-blur)) saturate(1.2); border: var(--border-1) solid var(--line); box-shadow: var(--shadow-float); }
+
+/* Floating menu bar: detached from the edges */
+.dp-menu--float { position: sticky; top: var(--space-3); z-index: 40; margin: var(--space-3) auto 0; max-width: 880px; border: var(--border-1) solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); box-shadow: var(--shadow-float); }
+.dp-menu--float .dp-menu__brand { border-right-width: var(--border-1); }
+
+/* Micrographics */
+.dp-micro { font-family: var(--font-mono); font-size: 10px; line-height: 14px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); }
+.dp-fig::before { content: "[ "; } .dp-fig::after { content: " ]"; }
+.dp-slash::before { content: "/ "; }
+.dp-numeral { font-family: var(--font-dot); font-size: 56px; line-height: 56px; font-weight: 800; letter-spacing: .02em; color: var(--ink); }
+.dp-cross { position: absolute; width: 11px; height: 11px; pointer-events: none; }
+.dp-cross::before, .dp-cross::after { content: ""; position: absolute; background: var(--ink-muted); }
+.dp-cross::before { left: 5px; top: 0; width: 1px; height: 11px; }
+.dp-cross::after { top: 5px; left: 0; height: 1px; width: 11px; }
+.dp-ruler { height: 8px; background: repeating-linear-gradient(90deg, var(--ink-muted) 0 1px, transparent 1px 8px) bottom / 100% 4px no-repeat, repeating-linear-gradient(90deg, var(--ink-muted) 0 1px, transparent 1px 64px) bottom / 100% 8px no-repeat; opacity: .7; }
+.dp-ruler--v { width: 8px; height: auto; background: repeating-linear-gradient(180deg, var(--ink-muted) 0 1px, transparent 1px 8px) left / 4px 100% no-repeat, repeating-linear-gradient(180deg, var(--ink-muted) 0 1px, transparent 1px 64px) left / 8px 100% no-repeat; }
+.dp-index { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+.dp-index::before { content: "("; } .dp-index::after { content: ")"; }
+.dp-dither { background:
+    radial-gradient(circle, var(--ink) 0.9px, transparent 1.3px) 0 0 / 4px 4px,
+    radial-gradient(circle, var(--ink) 0.9px, transparent 1.3px) 2px 2px / 4px 4px;
+  -webkit-mask-image: radial-gradient(70% 80% at 45% 40%, #000 30%, transparent 75%); mask-image: radial-gradient(70% 80% at 45% 40%, #000 30%, transparent 75%); opacity: .85; }
+
+/* Floating layout: windows placed on a stage, overlapping */
+.dp-float { position: relative; }
+.dp-float > .dp-window, .dp-float > .dp-glass { position: absolute; }
+.dp-window--sm .dp-window__body { padding: var(--space-3); }
+@media (max-width: 860px) { .dp-float > .dp-window, .dp-float > .dp-glass { position: static; margin-bottom: var(--space-4); } }
+
+/* Links: profile links as a listing */
+.dp-links { list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); font-size: 14px; line-height: 20px; }
+.dp-links a { display: grid; grid-template-columns: 10ch 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-4); color: var(--ink); text-decoration: none; border-bottom: var(--border-1) solid var(--line-soft); }
+.dp-links li:last-child a { border-bottom: 0; }
+.dp-links__key { font-size: 12px; letter-spacing: .08em; color: var(--ink-muted); }
+.dp-links__url { color: var(--accent); }
+.dp-links a:hover, .dp-links a:focus-visible { background: var(--select); color: var(--on-select); outline-offset: -2px; }
+.dp-links a:hover .dp-links__key, .dp-links a:hover .dp-links__url, .dp-links a:focus-visible .dp-links__key, .dp-links a:focus-visible .dp-links__url { color: inherit; }
+
+/* Sections from LinkedIn content */
+.dp-timeline { list-style: none; margin: 0; padding: 0 0 0 var(--space-3); border-left: var(--border-1) dashed var(--line-soft); font-size: 15px; line-height: 24px; }
+.dp-timeline li { position: relative; display: grid; grid-template-columns: 6ch 1fr; gap: var(--space-3); padding: 0 0 var(--space-3); }
+.dp-timeline li::before { content: ""; position: absolute; left: calc(-1 * var(--space-3) - 4px); top: 8px; width: 7px; height: 7px; background: var(--surface); border: var(--border-1) solid var(--ink-muted); }
+.dp-timeline li[aria-current]::before { background: var(--select); border-color: var(--line); }
+.dp-timeline__yr { font-family: var(--font-mono); font-size: 13px; color: var(--ink-muted); }
+.dp-timeline li[aria-current] .dp-timeline__yr { color: var(--ink); font-weight: 600; }
+.dp-cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.dp-tags--col { flex-direction: column; gap: var(--space-2); }
+.dp-section .dp-panel__label { background: var(--surface); }
+.dp-footer { max-width: var(--page-max); margin: var(--space-6) auto 0; padding: var(--space-3) var(--space-4); display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; border-top: var(--border-1) solid var(--line-soft); }
+@media (max-width: 860px) { .dp-grid, .dp-cols3 { grid-template-columns: 1fr !important; } .dp-section__title { font-size: 28px; line-height: 36px; } .dp-hero__name { font-size: 48px !important; line-height: 52px !important; } }
+
+/* Now: stacked, slightly offset project windows */
+.dp-stack { display: grid; gap: var(--space-4); }
+.dp-stack > .dp-proj:nth-child(2) { margin-left: var(--space-5); }
+.dp-stack > .dp-proj:nth-child(3) { margin-left: var(--space-3); }
+@media (max-width: 860px) { .dp-stack > .dp-proj { margin-left: 0 !important; } }
+
+/* Selected work gallery */
+.dp-gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+.dp-shot { display: block; color: var(--ink); text-decoration: none; transition: transform 80ms steps(2); }
+.dp-shot:nth-child(even) { margin-top: var(--space-5); }
+.dp-shot img { display: block; width: 100%; height: auto; border-bottom: var(--border-1) solid var(--line); }
+.dp-shot__cap { display: grid; gap: 2px; padding: var(--space-2) var(--space-2) var(--space-3); }
+.dp-shot__t { font-family: var(--font-mono); font-size: 12px; line-height: 16px; }
+.dp-shot:hover, .dp-shot:focus-visible { transform: translate(-2px, -2px); }
+@media (max-width: 860px) { .dp-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dp-shot:nth-child(even) { margin-top: 0; } }
+
+/* Featured piece: fanned page stack */
+.dp-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--space-6); align-items: center; }
+.dp-fan { position: relative; height: 520px; }
+.dp-fan__p { position: absolute; width: 300px; height: auto; border: var(--border-2) solid var(--line); box-shadow: var(--shadow-window); background: var(--surface-raised);
+  left: calc(var(--i) * 44px); top: calc(var(--i) * 28px); z-index: calc(10 - var(--i)); transition: transform 80ms steps(2); }
+.dp-fan:hover .dp-fan__p { transform: translate(calc(var(--i) * 10px), calc(var(--i) * -6px)); }
+.dp-stats { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.dp-stats .dp-glass { padding: 10px 14px; }
+/* Redacted documents */
+.dp-docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+.dp-doc:nth-child(2) { margin-top: var(--space-5); }
+.dp-doc img { display: block; width: 100%; height: 220px; object-fit: cover; object-position: top; border-bottom: var(--border-1) solid var(--line); }
+@media (max-width: 860px) { .dp-feature, .dp-docs { grid-template-columns: 1fr; } .dp-fan { height: 440px; } .dp-doc:nth-child(2) { margin-top: 0; } }
+
+/* ───── Mobile (≤ 860px, tuned at 390px) ───── */
+@media (max-width: 860px) {
+  .dp-deco { display: none !important; }
+  .dp-menu { overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .dp-menu--float { margin: var(--space-2) var(--space-2) 0; }
+  .dp-menu__status { display: none; }
+  .dp-menu__item, .dp-menu__brand { padding: var(--space-2) 12px; }
+  .dp-window__title::before, .dp-window__title::after { content: none; }
+  .dp-window__title { text-align: left; }
+  /* Hero: floating stage becomes a column. Text first, then portrait, then notes. */
+  .dp-hero__stage { height: auto !important; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5) var(--space-3) var(--space-6); }
+  .dp-hero__text { position: static !important; width: auto !important; max-width: none; order: -1; }
+  .dp-hero__stage > .dp-window, .dp-hero__stage > .dp-glass { inset: auto !important; position: static !important; width: auto !important; max-width: 420px; margin: 0 !important; }
+  .dp-hero__stage > .dp-window:first-of-type { margin-right: var(--space-4) !important; }
+  .dp-hero__stage > .dp-window--sm { margin-left: var(--space-5) !important; margin-top: calc(-1 * var(--space-2)) !important; position: relative !important; z-index: 3; }
+  .dp-hero__stage > .dp-glass { align-self: flex-start; }
+  .dp-hero__lead { font-size: 18px !important; line-height: 28px !important; }
+  .dp-hero__role { font-size: 12px; margin-bottom: var(--space-4); }
+  .dp-hero__name { font-size: 44px !important; line-height: 48px !important; }
+  /* Sections */
+  .dp-canvas { padding-top: var(--space-5) !important; padding-bottom: var(--space-5) !important; }
+  .dp-section { padding: var(--space-4) var(--space-3); }
+  .dp-section__title { font-size: 26px !important; line-height: 34px !important; }
+  .dp-window__body { padding: var(--space-3); }
+  .dp-dir { font-size: 13px; }
+  .dp-links a { grid-template-columns: 9ch 1fr; }
+  .dp-links__go { display: none; }
+  .dp-links__url { overflow-wrap: anywhere; }
+  .dp-stack > .dp-proj { margin-left: 0 !important; }
+  .dp-fan { height: 400px; }
+  .dp-fan__p { width: 220px; left: calc(var(--i) * 30px); top: calc(var(--i) * 22px); }
+  .dp-feature { gap: var(--space-4); }
+  .dp-doc img { height: 180px; }
+  .dp-footer { flex-direction: column; }
+}
+@media (max-width: 720px) { .dp-keys { display: none; } }
+
+@media (max-width: 860px) {
+  .dp-eyebar { flex-direction: column; align-items: flex-start !important; gap: var(--space-1); }
+  .dp-stat-float { position: relative !important; right: auto !important; bottom: auto !important; margin: calc(-1 * var(--space-4)) var(--space-2) 0 auto; width: max-content; z-index: 2; }
+}
+@media (max-width: 860px) {
+  .dp-hero__actions { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+  .dp-hero__actions > .dp-btn--primary { margin-right: 100%; margin-bottom: var(--space-3); flex-shrink: 0; white-space: nowrap; }
+  .dp-hero__actions > .dp-btn--quiet { padding-left: 0; padding-right: 0; }
+}
+
+/* One-page navigation */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+[data-section] { scroll-margin-top: 0; }
+.dp-menu--site { position: fixed; left: 0; right: 0; top: var(--space-3); width: min(880px, calc(100% - 2 * var(--space-3))); margin: 0 auto !important; }
+.dp-canvas:has(> .dp-menu--site) { padding-top: 66px; position: relative; z-index: 50; }
+.dp-menu__brand { color: var(--ink); text-decoration: none; }
+.dp-menu__item[aria-current] { background: var(--select); color: var(--on-select); }
+.dp-menu__item[aria-current] u { color: inherit; }
+.dp-menu__meter { font-variant-numeric: tabular-nums; font-size: 12px; letter-spacing: .06em; }
+.dp-menu__progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: calc(var(--scroll, 0) * 100%); background: var(--select); pointer-events: none; }
+
+/* More micrographics */
+.dp-section__head { position: relative; }
+.dp-section__head::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 56px; height: 3px; background: var(--accent); pointer-events: none; }
+.dp-folio { position: absolute; left: -36px; top: 0; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+@media (max-width: 1260px) { .dp-folio { display: none; } }
+.dp-eof { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-6) 0 0; font-family: var(--font-mono); font-size: 10px; line-height: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); }
+.dp-eof::before, .dp-eof::after { content: ""; flex: 1; border-top: var(--border-1) dashed var(--line-soft); }
+.dp-reg { position: relative; display: inline-block; width: 17px; height: 17px; border: 1px solid var(--ink-muted); border-radius: 50%; flex: none; }
+.dp-reg::before, .dp-reg::after { content: ""; position: absolute; background: var(--ink-muted); }
+.dp-reg::before { left: 7px; top: -4px; width: 1px; height: 23px; }
+.dp-reg::after { top: 7px; left: -4px; height: 1px; width: 23px; }
+.dp-hero__meta { display: none; }
+.dp-barcode { display: inline-block; width: 112px; height: 22px; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 3px, var(--ink) 3px 5px, transparent 5px 6px, var(--ink) 6px 7px, transparent 7px 10px, var(--ink) 10px 13px, transparent 13px 14px, var(--ink) 14px 15px, transparent 15px 18px); opacity: .8; }
+.dp-footer__code { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+@media (max-width: 860px) {
+  .dp-menu--site { width: calc(100% - 2 * var(--space-2)); top: var(--space-2); }
+  .dp-canvas:has(> .dp-menu--site) { padding-top: 52px; }
+  .dp-menu--site .dp-menu__brand { display: none; }
+  .dp-menu--site { font-size: 13px; justify-content: space-between; }
+  .dp-menu--site .dp-menu__item { padding: var(--space-2) 8px; }
+  .dp-menu--site .dp-menu__spacer { display: none; }
+  .dp-hero__meta { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-5); }
+  .dp-hero__meta .dp-ruler { flex: 1; }
+  .dp-eof { margin-top: var(--space-5); }
+}
+
+/* Page ruler: one vertical ruler down the full length of the site */
+.dp-page-ruler { position: absolute; left: 44px; top: 140px; bottom: 72px; width: 8px; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(180deg, var(--ink-muted) 0 1px, transparent 1px 8px) left / 4px 100% no-repeat, repeating-linear-gradient(180deg, var(--ink-muted) 0 1px, transparent 1px 64px) left / 8px 100% no-repeat; }
+.dp-canvas--page .dp-ruler--hero { display: none; }
+@media (max-width: 1260px) { .dp-page-ruler { left: 20px; } }
+@media (max-width: 860px) { .dp-page-ruler { left: 3px; top: 64px; bottom: 24px; opacity: .6; } }
+
+
+.dp-doc__sum{margin:6px 0 12px;font-size:14px;line-height:21px}
+.dp-toc{border-top:1px solid var(--line-soft);padding-top:10px}
+.dp-toc summary{cursor:pointer;list-style:none;font-family:var(--font-mono);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.dp-toc summary::-webkit-details-marker{display:none}
+.dp-toc summary::before{content:'[+] '}
+.dp-toc[open] summary::before{content:'[-] '}
+.dp-toc ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:toc}
+.dp-toc li{counter-increment:toc;display:grid;grid-template-columns:28px 1fr;gap:0 6px;margin:0 0 10px;font-size:13px;line-height:19px}
+.dp-toc li::before{content:counter(toc,decimal-leading-zero);font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);padding-top:1px}
+.dp-toc li b{font-weight:500;display:block}
+.dp-toc li span{color:var(--ink-muted)}
+.dp-toc__note{margin:4px 0 0;font-size:11px}
+</style></head><body>
+<main id="page" class="dp-canvas dp-canvas--page"><div class="dp-page-ruler" aria-hidden="true"></div><div class="dp-canvas" id="top" data-section="00" style="min-height:800px">
+<nav class="dp-menu dp-menu--float dp-menu--site" aria-label="Main">
+  <a class="dp-menu__brand" href="#top">DP.SYS</a>
+  <a class="dp-menu__item" href="#about" data-key="a"><u>A</u>bout</a>
+  <a class="dp-menu__item" href="#now" data-key="n"><u>N</u>ow</a>
+  <a class="dp-menu__item" href="#work" data-key="w"><u>W</u>ork</a>
+  <a class="dp-menu__item" href="#history" data-key="h"><u>H</u>istory</a>
+  <a class="dp-menu__item" href="#skills" data-key="s"><u>S</u>kills</a>
+  <a class="dp-menu__item" href="#contact" data-key="c"><u>C</u>ontact</a>
+  <span class="dp-menu__spacer"></span>
+  <span class="dp-menu__status"><span class="dp-dot"></span><span class="dp-menu__meter">§ 00/07 · 000%</span></span>
+  <span class="dp-menu__progress" aria-hidden="true"></span>
+</nav>
+  <span class="dp-cross dp-deco" style="left:40px;top:96px"></span><span class="dp-cross dp-deco" style="right:40px;top:96px"></span>
+  <span class="dp-cross dp-deco" style="left:40px;bottom:32px"></span><span class="dp-cross dp-deco" style="right:40px;bottom:32px"></span>
+  <p class="dp-micro dp-deco" style="position:absolute;right:64px;bottom:28px;margin:0">Metro Manila · UTC+8</p>
+  <p class="dp-micro dp-deco" style="position:absolute;left:64px;bottom:28px;margin:0">DP.SYS v2.0 / 2026</p>
+  <span class="dp-reg dp-deco" style="position:absolute;right:58px;top:150px"></span>
+  <div class="dp-ruler--v dp-deco dp-ruler--hero" style="position:absolute;left:44px;top:140px;bottom:72px"></div>
+
+  <div class="dp-float dp-hero__stage" style="max-width:1120px;height:680px;margin:0 auto">
+    <section class="dp-window" style="right:96px;top:48px;width:300px" aria-label="Portrait">
+      <div class="dp-window__bar"><span class="dp-window__title">PORTRAIT.JPG</span></div>
+      <div style="position:relative;line-height:0">
+        <img src="assets/img/img-bb0fb6c521.jpg" alt="Portrait of Dave Peñaranda" width="296" height="370" style="display:block;width:100%;height:auto">
+        <span class="dp-micro dp-fig" style="position:absolute;left:10px;bottom:8px;color:#ece7d8;background:#263258;padding:2px 6px">Fig. 01 · Dave, Manila</span>
+      </div>
+    </section>
+    <aside class="dp-window dp-window--sm" style="right:16px;top:478px;width:280px">
+      <div class="dp-window__bar"><span class="dp-window__title">NOW.TXT</span></div>
+      <div class="dp-window__body" style="font-size:14px;line-height:22px">
+        <p class="dp-micro" style="margin:0 0 6px">Lately</p>
+        <p style="margin:0">Building small tools that fix everyday annoyances, like a one-key fix for a wandering macOS Spotlight window. And this site.</p>
+      </div>
+    </aside>
+    <div class="dp-glass" style="right:16px;top:250px;padding:16px 20px;z-index:3">
+      <div class="dp-numeral">2012</div>
+      <div class="dp-micro">In support since</div>
+    </div>
+
+    <header class="dp-hero__text" style="position:absolute;left:96px;top:96px;width:540px;z-index:2">
+      <p class="dp-hero__prompt">C:\&gt; <b>whoami</b></p>
+      <h1 class="dp-hero__name" style="font-size:80px;line-height:80px">Dave<br>Peñaranda<span class="dp-cursor" aria-hidden="true"></span></h1>
+      <p class="dp-hero__role">Support, process and small tools <span>· Research · Technical writing · Graphic design · Scripting</span></p>
+      <p class="dp-hero__lead" style="max-width:30ch;font-size:19px;line-height:30px;margin-bottom:24px">Most support problems are really explanation problems. I work out why, and write it down.</p>
+      <div class="dp-hero__actions">
+        <a class="dp-btn dp-btn--primary" href="mailto:vdpenaranda@gmail.com"><span><u>E</u>mail me</span></a>
+        <a class="dp-btn dp-btn--quiet" href="#history"> See work history </a>
+        <a class="dp-btn dp-btn--quiet" href="https://github.com/vdpenaranda"> GitHub </a>
+        <a class="dp-btn dp-btn--quiet" href="https://www.youtube.com/@buhaybeta"> YouTube </a>
+      </div>
+      <div class="dp-hero__meta" aria-hidden="true"><span class="dp-reg"></span><span class="dp-micro">Metro Manila · UTC+8</span><span class="dp-ruler"></span></div>
+    </header>
+  </div>
+</div><div class="dp-canvas" id="about" data-section="01" data-nav="about" style="padding:64px 0"><section class="dp-section" style="margin:0 auto;position:relative" aria-labelledby="about-title">
+  <span class="dp-micro dp-folio dp-deco" aria-hidden="true">DP.SYS — 01/07 — ABOUT.TXT</span>
+  <span class="dp-cross" style="left:8px;top:-24px" aria-hidden="true"></span><span class="dp-cross" style="right:8px;top:-24px" aria-hidden="true"></span>
+  <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+    <span class="dp-micro dp-slash">01 — About</span><span class="dp-micro">Metro Manila · since 2012</span>
+  </div>
+  <div class="dp-section__head"><h2 class="dp-section__title" id="about-title">Most support problems are explanation problems.</h2></div>
+  <div class="dp-grid">
+    <article class="dp-window">
+      <div class="dp-window__bar"><span class="dp-window__title">ABOUT.TXT</span></div>
+      <div class="dp-window__body">
+        <p style="margin:0 0 16px">My last few years were in fintech support, mostly on payments and the 1099 tax forms that go with them. When money doesn't show up where someone expects it, or a tax form has the wrong number on it, I'm usually the one working out why and explaining it in a way that makes sense.</p>
+        <p style="margin:0 0 16px">The system usually did something reasonable. Nobody told the customer. Tax forms are the worst for this, because people only look at them once a year, when they're already stressed.</p>
+        <p style="margin:0">I like writing things down so the next person doesn't have to ask.</p>
+      </div>
+    </article>
+    <div>
+      <p class="dp-micro" style="margin:0 0 16px">How I got here</p>
+      <ol class="dp-timeline">
+        <li><span class="dp-timeline__yr">2012</span><span>Started in a call centre, provider services.</span></li>
+        <li><span class="dp-timeline__yr">2017</span><span>Data work for Google's Knowledge Graph, then ops in Cebu.</span></li>
+        <li><span class="dp-timeline__yr">2021</span><span>Sold software to medical practices at Curogram.</span></li>
+        <li><span class="dp-timeline__yr">2023</span><span>Wrote digital adoption plans for 31 SMEs in Canada.</span></li>
+        <li><span class="dp-timeline__yr">2024</span><span>Fintech support at Cognizant: payments and 1099s.</span></li>
+        <li aria-current="step"><span class="dp-timeline__yr">Now</span><span>Building small tools and this site.</span></li>
+      </ol>
+    </div>
+  </div>
+  <p class="dp-eof" aria-hidden="true">EOF · ABOUT.TXT · 01/07</p>
+</section></div><div class="dp-canvas" id="now" data-section="02" data-nav="now" style="padding:64px 0"><section class="dp-section" style="margin:0 auto;position:relative" aria-labelledby="now-title">
+  <span class="dp-micro dp-folio dp-deco" aria-hidden="true">DP.SYS — 02/07 — NOW.TXT</span>
+  <span class="dp-cross" style="left:8px;top:-24px" aria-hidden="true"></span><span class="dp-cross" style="right:8px;top:-24px" aria-hidden="true"></span>
+  <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+    <span class="dp-micro dp-slash">02 — Now</span><span class="dp-micro">Updated Dec 2026</span>
+  </div>
+  <div class="dp-section__head"><h2 class="dp-section__title" id="now-title">What I'm into lately.</h2></div>
+  <div class="dp-grid" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+    <div>
+      <p class="dp-hero__lead" style="font-size:19px;line-height:30px">Fixing small, daily annoyances with scripts, and designing this site from scratch.</p>
+      <p style="margin:0 0 24px">It's the same instinct as support work: find out why something misbehaves, then make it stop, and write down how.</p>
+      <div class="dp-glass" style="display:inline-block;padding:12px 16px">
+        <div class="dp-numeral" style="font-size:44px;line-height:44px">3</div>
+        <div class="dp-micro">Recent projects</div>
+      </div>
+    </div>
+    <div class="dp-stack">
+      <article class="dp-window dp-window--sm dp-proj">
+        <div class="dp-window__bar"><span class="dp-window__title">SPOTLIGHT.SH</span><span class="dp-window__meta">01</span></div>
+        <div class="dp-window__body">
+          <p class="dp-micro" style="margin:0 0 6px">Shell · Dec 2026</p>
+          <h3 class="dp-h2" style="font-size:18px;line-height:26px">recenter-spotlight</h3>
+          <p style="margin:8px 0 12px;font-size:15px;line-height:24px">A one-key fix for the macOS Spotlight window that keeps opening in random places. A Shortcut plus a shell script, with success and error notifications.</p>
+          <a class="dp-btn dp-btn--quiet" href="https://github.com/vdpenaranda/recenter-spotlight"> github.com/vdpenaranda/recenter-spotlight </a>
+        </div>
+      </article>
+      <article class="dp-window dp-window--sm dp-proj">
+        <div class="dp-window__bar"><span class="dp-window__title">DISPLAY.PY</span><span class="dp-window__meta">02</span></div>
+        <div class="dp-window__body">
+          <p class="dp-micro" style="margin:0 0 6px">Python · CoreGraphics · launchd · Dec 2026</p>
+          <h3 class="dp-h2" style="font-size:18px;line-height:26px">imac-auto-display-switch</h3>
+          <p style="margin:8px 0 12px;font-size:15px;line-height:24px">Turns the iMac M1 built-in display off when an external monitor is plugged in, and back on when it is unplugged.</p>
+          <a class="dp-btn dp-btn--quiet" href="https://github.com/vdpenaranda/imac-auto-display-switch"> github.com/vdpenaranda/imac-auto-display-switch </a>
+        </div>
+      </article>
+      <article class="dp-window dp-window--sm dp-proj">
+        <div class="dp-window__bar"><span class="dp-window__title">DP.SYS</span><span class="dp-window__meta">03</span></div>
+        <div class="dp-window__body">
+          <p class="dp-micro" style="margin:0 0 6px">HTML · CSS · 2026</p>
+          <h3 class="dp-h2" style="font-size:18px;line-height:26px">This site</h3>
+          <p style="margin:8px 0 12px;font-size:15px;line-height:24px">A resume site and small design system: DOS-era interfaces, edited down with modern minimalism.</p>
+          <span class="dp-micro">You are here</span>
+        </div>
+      </article>
+    </div>
+  </div>
+  <p class="dp-eof" aria-hidden="true">EOF · NOW.TXT · 02/07</p>
+</section></div><div class="dp-canvas" id="work" data-section="03" data-nav="work" style="padding:64px 0"><section class="dp-section" style="margin:0 auto;position:relative" aria-labelledby="work-title">
+  <span class="dp-micro dp-folio dp-deco" aria-hidden="true">DP.SYS — 03/07 — WORK.DIR</span>
+  <span class="dp-cross" style="left:8px;top:-24px" aria-hidden="true"></span><span class="dp-cross" style="right:8px;top:-24px" aria-hidden="true"></span>
+  <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+    <span class="dp-micro dp-slash">03 — Selected work</span><span class="dp-micro">Guides · research · graphic design</span>
+  </div>
+  <div class="dp-section__head"><h2 class="dp-section__title" id="work-title">Things I've made.</h2></div>
+
+  <article class="dp-feature" aria-labelledby="feat">
+    <div class="dp-fan" aria-hidden="false"><img class="dp-fan__p" style="--i:0" src="assets/img/img-bcee270749.jpg" alt="Cover: Essential Online Business Tools Checklist for Entrepreneurs" width="480" height="679" loading="lazy"><img class="dp-fan__p" style="--i:1" src="assets/img/img-5c4a7507bb.jpg" alt="Table of contents" width="480" height="679" loading="lazy"><img class="dp-fan__p" style="--i:2" src="assets/img/img-0deb812d28.jpg" alt="Social media scheduling checklist" width="480" height="679" loading="lazy"><img class="dp-fan__p" style="--i:3" src="assets/img/img-e0835021a3.jpg" alt="Tool comparison page" width="480" height="679" loading="lazy"></div>
+    <div class="dp-feature__text">
+      <p class="dp-micro dp-slash" style="margin:0 0 12px">Featured · The Virtual Hub PH · 2022</p>
+      <h3 class="dp-section__title" id="feat" style="font-size:32px;line-height:40px">Essential Online Business Tools Checklist for Entrepreneurs</h3>
+      <p class="dp-hero__lead" style="font-size:18px;line-height:28px;margin:16px 0 20px">A 29-page guide for small business owners working with a virtual assistant: which tools to use, what each is good and bad at, and what it costs.</p>
+      <div class="dp-stats">
+        <div class="dp-glass"><div class="dp-numeral" style="font-size:40px;line-height:40px">34</div><div class="dp-micro">Tools compared</div></div>
+        <div class="dp-glass"><div class="dp-numeral" style="font-size:40px;line-height:40px">8</div><div class="dp-micro">Categories</div></div>
+        <div class="dp-glass"><div class="dp-numeral" style="font-size:40px;line-height:40px">29</div><div class="dp-micro">Pages</div></div>
+      </div>
+      <p class="dp-micro" style="margin:20px 0 6px">Social scheduling · project management · calendars · design · site builders · e-commerce · email · CRM</p>
+      <a class="dp-btn dp-btn--primary" href="https://drive.google.com/file/d/1H2Nyg-9gnAADYGtB6yJbTbe-OPtEZ7H8/view" style="margin-top:12px"><span><u>O</u>pen the guide</span></a>
+    </div>
+  </article>
+
+  <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin:96px 0 8px">
+    <span class="dp-micro dp-slash">Ghostwritten research · Canada Digital Adoption Program</span>
+    <span class="dp-micro">3 plans · summaries</span>
+  </div>
+  <p style="max-width:68ch;margin:0 0 24px">I researched, analysed and wrote these digital adoption plans for a Canadian digital advisory consultancy. They were submitted for approval under the consultancy's name. The full plans stay private because they're client work, so here is what each one covers and what every section was for.</p>
+  <div class="dp-docs">
+      <article class="dp-window dp-doc">
+        <div class="dp-window__bar"><span class="dp-window__title">CDAP01.PDF</span><span class="dp-window__meta">SUMMARY</span></div>
+        <img src="assets/img/img-d69b22c7c0.jpg" alt="Redacted page from a digital adoption plan for a childcare centre" width="480" height="621" loading="lazy">
+        <div class="dp-window__body">
+          <p class="dp-micro" style="margin:0 0 6px">Kelowna, BC · Nov 2023</p>
+          <h4 class="dp-h2" style="font-size:16px;line-height:22px">Childcare centre</h4>
+          <p class="dp-doc__sum">A childcare centre with more than one site needed to share information between facilities, keep scarce early childhood educators, and get found by parents online. The plan audits where the business stood, then sets out five digital priorities, each with a costed rollout.</p><details class="dp-toc"><summary>Contents · 10 sections · 79 pp</summary><ol><li><div><b>Executive summary</b><span>Who the centre is, its programs and philosophy, so every recommendation fits the business.</span></div></li><li><div><b>Key issues</b><span>Ten problems from owner interviews, from staff shortages to cybersecurity, that the rest of the plan answers.</span></div></li><li><div><b>Current state: software and web presence</b><span>An audit of the tools, website, reviews and social accounts as they were.</span></div></li><li><div><b>Search visibility</b><span>Domain, organic and paid search, backlinks and keywords, to measure how easily parents find the centre.</span></div></li><li><div><b>SWOT analysis</b><span>Strengths, weaknesses, opportunities and threats that ground the priorities.</span></div></li><li><div><b>Wage subsidy and IT infrastructure</b><span>Hiring funding the centre could use, plus the network and security basics it needed.</span></div></li><li><div><b>Economic and labour trends</b><span>The childcare industry, funding and staffing outlook in BC, and how to respond to it.</span></div></li><li><div><b>Digital priorities</b><span>Five recommendations: childcare management software (five vendors compared), content strategy, social media, SEO and cybersecurity.</span></div></li><li><div><b>Implementation roadmaps</b><span>Phases, timelines, staff and projected costs for each priority.</span></div></li><li><div><b>Conclusion</b><span>How the priorities work together.</span></div></li></ol><p class="dp-micro dp-muted dp-toc__note">Full plan kept private: client work</p></details>
+        </div>
+      </article>
+      <article class="dp-window dp-doc">
+        <div class="dp-window__bar"><span class="dp-window__title">CDAP02.PDF</span><span class="dp-window__meta">SUMMARY</span></div>
+        <img src="assets/img/img-a1f03687ef.jpg" alt="Redacted page from a digital adoption plan for a laser spa and cosmetics" width="480" height="621" loading="lazy">
+        <div class="dp-window__body">
+          <p class="dp-micro" style="margin:0 0 6px">Edmonton, AB · Dec 2023</p>
+          <h4 class="dp-h2" style="font-size:16px;line-height:22px">Laser spa and cosmetics</h4>
+          <p class="dp-doc__sum">A beauty and wellness clinic serving busy professionals wanted more leads, a home-service option and less manual admin. The plan reviews its web presence and market, compares tools for each gap, and sets out five priorities with a month-by-month costed roadmap.</p><details class="dp-toc"><summary>Contents · 11 sections · 101 pp</summary><ol><li><div><b>Executive summary</b><span>Services, target clients (professionals aged 35 to 45) and business goals.</span></div></li><li><div><b>Key issues</b><span>The problems the plan sets out to solve.</span></div></li><li><div><b>Current state: software and web presence</b><span>Tools in use, four ways to capture leads on the website, and a review of ratings and social accounts.</span></div></li><li><div><b>Search visibility</b><span>Organic keywords and search intent, to show where the clinic was and wasn&#x27;t being found.</span></div></li><li><div><b>SWOT and growth strategy</b><span>Strengths and risks, and a growth approach built on the clinic&#x27;s best-fit clients.</span></div></li><li><div><b>Market analysis</b><span>The Canadian premium beauty and wellness outlook, its drivers and its age segments.</span></div></li><li><div><b>Tool comparisons</b><span>CRM, e-commerce for a new cosmetics line, chatbots, Facebook automation, Google Ads and home-service booking apps, compared so the owner could choose.</span></div></li><li><div><b>Social media and advertising</b><span>A content calendar, client testimonials and example ad copy.</span></div></li><li><div><b>Cybersecurity and IT</b><span>A seven-step plan to protect client data.</span></div></li><li><div><b>Digital priorities and roadmap</b><span>Five priorities (a marketing funnel built around a buyer persona, cybersecurity, CRM, mobile booking and inventory automation), each with monthly actions and costs.</span></div></li><li><div><b>Conclusion and references</b><span>Wrap-up and sources.</span></div></li></ol><p class="dp-micro dp-muted dp-toc__note">Full plan kept private: client work</p></details>
+        </div>
+      </article>
+      <article class="dp-window dp-doc">
+        <div class="dp-window__bar"><span class="dp-window__title">CDAP03.PDF</span><span class="dp-window__meta">SUMMARY</span></div>
+        <img src="assets/img/img-65c0211a51.jpg" alt="Redacted page from a digital adoption plan for a barbecue restaurant and catering" width="480" height="621" loading="lazy">
+        <div class="dp-window__body">
+          <p class="dp-micro" style="margin:0 0 6px">Niagara region, ON · Mar 2024</p>
+          <h4 class="dp-h2" style="font-size:16px;line-height:22px">Barbecue restaurant and catering</h4>
+          <p class="dp-doc__sum">A barbecue caterer that grew out of a side business during COVID needed more people to know about its takeout and dine-in, and better tools than spreadsheets for inventory and scheduling. The plan benchmarks its online presence against local competitors and recommends five priorities with roadmaps.</p><details class="dp-toc"><summary>Contents · 12 sections · 92 pp</summary><ol><li><div><b>Executive summary</b><span>History, services (weddings, takeout, dine-in), team and expansion plans.</span></div></li><li><div><b>Methodology</b><span>How the plan was built: stakeholder interviews plus market and technology research.</span></div></li><li><div><b>Key opportunities</b><span>The recommended solutions at a glance.</span></div></li><li><div><b>Current state: software</b><span>Ordering, payments, accounting, email and inventory tools, and where they fell short.</span></div></li><li><div><b>Online presence</b><span>A page-by-page website review, listings, reviews and Google Business Profile, with fixes.</span></div></li><li><div><b>Social media benchmarking</b><span>A 60-day comparison with competitors: engagement by post type, day and hour.</span></div></li><li><div><b>SEO research</b><span>Traffic, keyword gaps, backlinks and page speed.</span></div></li><li><div><b>IT, cybersecurity and data governance</b><span>Current setup, gaps and recommendations.</span></div></li><li><div><b>SWOT and market research</b><span>Market size, trends and foodservice forecasts.</span></div></li><li><div><b>Digital priorities</b><span>Digital marketing (content, SEO, social), cybersecurity, an integrated CRM, restaurant management software and supporting tools, compared on features, limits and price.</span></div></li><li><div><b>Implementation roadmaps</b><span>Phased plans for each priority.</span></div></li><li><div><b>Conclusion</b><span>How the plan supports the next stage of growth.</span></div></li></ol><p class="dp-micro dp-muted dp-toc__note">Full plan kept private: client work</p></details>
+        </div>
+      </article>
+      
+  </div>
+
+  <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin:96px 0 16px">
+    <span class="dp-micro dp-slash">Social posts and infographics · The Virtual Hub PH · 2022</span>
+    <a class="dp-btn dp-btn--quiet" href="https://drive.google.com/drive/folders/1LwxAF5NjAqCcKRT_YOoS4fULOD82hu1j"> Full portfolio </a>
+  </div>
+  <div class="dp-gallery">
+      <a class="dp-window dp-shot" href="https://drive.google.com/file/d/1IchQZN12_chv9SYpguHjHRG-LttzGEIw/view">
+        <div class="dp-window__bar"><span class="dp-window__title">ROADMAP.PNG</span></div>
+        <img src="assets/img/img-444c7bf5bd.jpg" alt="Infographic: How to create a career roadmap" width="480" height="600" loading="lazy">
+        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 01</span><span class="dp-shot__t">How to create a career roadmap</span></div>
+      </a>
+      <a class="dp-window dp-shot" href="https://drive.google.com/file/d/1IOCrlQSTNOI6eJ5YkzLiPg3lx48lPnye/view">
+        <div class="dp-window__bar"><span class="dp-window__title">LAIDOFF.PNG</span></div>
+        <img src="assets/img/img-4fa85eab72.jpg" alt="Infographic: You're laid off. What's next?" width="480" height="600" loading="lazy">
+        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 02</span><span class="dp-shot__t">You're laid off. What's next?</span></div>
+      </a>
+      <a class="dp-window dp-shot" href="https://drive.google.com/file/d/1YVhgU0SAW8NW6nMlePV5HGuJVkbY0-Jh/view">
+        <div class="dp-window__bar"><span class="dp-window__title">ATTITUDE.PNG</span></div>
+        <img src="assets/img/img-e887f989d0.jpg" alt="Infographic: 7 benefits of a positive work attitude" width="480" height="600" loading="lazy">
+        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 03</span><span class="dp-shot__t">7 benefits of a positive work attitude</span></div>
+      </a>
+      <a class="dp-window dp-shot" href="https://drive.google.com/file/d/14sq3DDO5A4KF3N1Y4XPIBM01fa5JB_E3/view">
+        <div class="dp-window__bar"><span class="dp-window__title">HATEJOB.PNG</span></div>
+        <img src="assets/img/img-6fcd382419.jpg" alt="Infographic: 6 tips when you hate your job" width="480" height="600" loading="lazy">
+        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 04</span><span class="dp-shot__t">6 tips when you hate your job</span></div>
+      </a>
+      <a class="dp-window dp-shot" href="https://drive.google.com/file/d/1AehLwOOAQv5lEXqv0nXgkPZvEya-VcJb/view">
+        <div class="dp-window__bar"><span class="dp-window__title">CHANGE.PNG</span></div>
+        <img src="assets/img/img-14ef09a2b2.jpg" alt="Infographic: How to change careers" width="480" height="600" loading="lazy">
+        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 05</span><span class="dp-shot__t">How to change careers</span></div>
+      </a>
+      
+  </div>
+  <p class="dp-eof" aria-hidden="true">EOF · WORK.DIR · 03/07</p>
+</section></div><div class="dp-canvas" id="history" data-section="04" data-nav="history" style="padding:64px 0">
+<section class="dp-section" style="margin:0 auto;position:relative" aria-labelledby="history-title">
+  <span class="dp-micro dp-folio dp-deco" aria-hidden="true">DP.SYS — 04/07 — HISTORY.LOG</span>
+  <span class="dp-cross" style="left:8px;top:-24px"></span><span class="dp-cross" style="right:8px;top:-24px"></span>
+  <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+    <span class="dp-micro dp-slash">04 — Work history</span>
+    <span class="dp-micro">10 roles · 2012 → 2026</span>
+  </div>
+  <div class="dp-section__head"><h2 class="dp-section__title" id="history-title">Fourteen years of explaining things.</h2></div>
+  <div class="dp-grid" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">
+    <table class="dp-dir">
+      <thead><tr><th>Company</th><th>Role</th><th>Dates</th></tr></thead>
+      <tbody>
+        <tr><td>Cognizant</td><td>Senior Process Executive</td><td class="dp-muted">2024–26</td></tr>
+        <tr aria-selected="true"><td>Upside Business Consulting</td><td>Digital Adoption Analyst</td><td>2023–24</td></tr>
+        <tr><td>Curogram</td><td>Sales Account Manager</td><td class="dp-muted">2023</td></tr>
+        <tr><td>Gustin Quon</td><td>Grant Coordinator</td><td class="dp-muted">2022–23</td></tr>
+        <tr><td>The Virtual Hub PH</td><td>Operations Support</td><td class="dp-muted">2022–23</td></tr>
+        <tr><td>Curogram</td><td>Inbound Sales Representative</td><td class="dp-muted">2021–22</td></tr>
+        <tr><td>Dreamscape Networks</td><td>Operations Analyst</td><td class="dp-muted">2019–21</td></tr>
+        <tr><td>Google</td><td>Knowledge Graph Contributor</td><td class="dp-muted">2017–19</td></tr>
+        <tr><td>ePerformax</td><td>Customer Care Professional</td><td class="dp-muted">2013</td></tr>
+        <tr><td>Expert Global Solutions</td><td>Provider Services Associate</td><td class="dp-muted">2012–13</td></tr>
+      </tbody>
+    </table>
+    <div style="position:relative;padding-top:24px">
+      <article class="dp-window">
+        <div class="dp-window__bar"><span class="dp-window__title">UPSIDE.TXT</span><span class="dp-window__meta">02/10</span></div>
+        <div class="dp-window__body">
+          <p class="dp-micro" style="margin:0 0 8px">Dec 2023 – Feb 2024 · Winnipeg, Canada</p>
+          <h3 class="dp-h2">Digital Adoption Analyst and Technical Writer</h3>
+          <ul class="dp-list">
+            <li>Wrote Digital Adoption Plans for 31 small and medium businesses, aligned with ISED Canada requirements.</li>
+            <li>Assessed analytics, websites and tech stacks across industries.</li>
+            <li>Recommended CRM, automation and security tools on requirements, risk, integration and ROI.</li>
+          </ul>
+        </div>
+      </article>
+      <div class="dp-glass dp-stat-float" style="position:absolute;right:-16px;bottom:-40px;padding:12px 16px">
+        <div class="dp-numeral" style="font-size:44px;line-height:44px">31</div>
+        <div class="dp-micro">Adoption plans written</div>
+      </div>
+    </div>
+  </div>
+  <p class="dp-eof" aria-hidden="true">EOF · HISTORY.LOG · 04/07</p>
+</section>
+</div><div class="dp-canvas" id="skills" data-section="05" data-nav="skills" style="padding:64px 0"><section class="dp-section" style="margin:0 auto;position:relative" aria-labelledby="skills-title">
+  <span class="dp-micro dp-folio dp-deco" aria-hidden="true">DP.SYS — 05/07 — SKILLS.CFG</span>
+  <span class="dp-cross" style="left:8px;top:-24px" aria-hidden="true"></span><span class="dp-cross" style="right:8px;top:-24px" aria-hidden="true"></span>
+  <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+    <span class="dp-micro dp-slash">05 — Skills</span><span class="dp-micro">From LinkedIn top and key skills</span>
+  </div>
+  <div class="dp-section__head"><h2 class="dp-section__title" id="skills-title">What I'm good at.</h2></div>
+  <div class="dp-cols3">
+    <div class="dp-panel"><span class="dp-panel__label">Support and fintech</span>
+      <ul class="dp-tags dp-tags--col"><li class="dp-tag">Payments support</li><li class="dp-tag">1099 tax forms</li><li class="dp-tag">Support services</li><li class="dp-tag">Virtual assistance</li><li class="dp-tag">Virtual admin support</li></ul></div>
+    <div class="dp-panel"><span class="dp-panel__label">Analysis and writing</span>
+      <ul class="dp-tags dp-tags--col"><li class="dp-tag">Technical writing</li><li class="dp-tag">Business analysis</li><li class="dp-tag">Process analysis</li><li class="dp-tag">Stakeholder management</li></ul></div>
+    <div class="dp-panel"><span class="dp-panel__label">Digital</span>
+      <ul class="dp-tags dp-tags--col"><li class="dp-tag">Digital transformation</li><li class="dp-tag">Analytics</li><li class="dp-tag">SEO</li><li class="dp-tag">CRM and tool selection</li></ul></div>
+  </div>
+  <p class="dp-eof" aria-hidden="true">EOF · SKILLS.CFG · 05/07</p>
+</section></div><div class="dp-canvas" id="credentials" data-section="06" data-nav="skills" style="padding:64px 0"><section class="dp-section" style="margin:0 auto;position:relative" aria-labelledby="credentials-title">
+  <span class="dp-micro dp-folio dp-deco" aria-hidden="true">DP.SYS — 06/07 — CREDS.DOC</span>
+  <span class="dp-cross" style="left:8px;top:-24px" aria-hidden="true"></span><span class="dp-cross" style="right:8px;top:-24px" aria-hidden="true"></span>
+  <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+    <span class="dp-micro dp-slash">06 — Credentials</span><span class="dp-micro">3 certificates · 3 schools</span>
+  </div>
+  <div class="dp-section__head"><h2 class="dp-section__title" id="credentials-title">Certifications and education.</h2></div>
+  <div class="dp-grid" style="grid-template-columns:1fr 1fr">
+    <div class="dp-panel"><span class="dp-panel__label">Certifications</span>
+      <ul class="dp-list" style="margin:0"><li>Data Science Foundations, Level 1</li><li>Safeguarding Essentials</li><li>Prepare Yourself for a Career in Sales</li></ul></div>
+    <table class="dp-dir">
+      <thead><tr><th>School</th><th>Course</th><th>Years</th></tr></thead>
+      <tbody>
+        <tr><td>Visayas State University</td><td>BASc, Biology</td><td class="dp-muted">2016–18</td></tr>
+        <tr><td>Leyte Normal University</td><td>BASc, Biology</td><td class="dp-muted">2010–12</td></tr>
+        <tr><td>Northwest Samar State University</td><td>BEd, Biology</td><td class="dp-muted">2007–08</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="dp-eof" aria-hidden="true">EOF · CREDS.DOC · 06/07</p>
+</section></div><div class="dp-canvas" id="contact" data-section="07" data-nav="contact" style="padding:64px 0 0"><section class="dp-section" style="margin:0 auto;position:relative" aria-labelledby="contact-title">
+  <span class="dp-micro dp-folio dp-deco" aria-hidden="true">DP.SYS — 07/07 — CONTACT.TXT</span>
+  <span class="dp-cross" style="left:8px;top:-24px" aria-hidden="true"></span><span class="dp-cross" style="right:8px;top:-24px" aria-hidden="true"></span>
+  <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+    <span class="dp-micro dp-slash">07 — Contact</span><span class="dp-micro">Metro Manila · UTC+8</span>
+  </div>
+  <div class="dp-section__head"><h2 class="dp-section__title" id="contact-title">Let's talk payments, tax forms or process.</h2></div>
+  <div class="dp-grid">
+    <p class="dp-hero__lead" style="margin:0">Happy to connect with anyone working on payments, tax reporting, support, or process stuff.</p>
+    <section class="dp-window" aria-label="Links">
+      <div class="dp-window__bar"><span class="dp-window__title">LINKS.TXT</span></div>
+      <div class="dp-window__body" style="padding:8px 0"><ul class="dp-links">
+      <li><a href="mailto:vdpenaranda@gmail.com"><span class="dp-links__key">EMAIL</span><span class="dp-links__url">vdpenaranda@gmail.com</span><span class="dp-links__go" aria-hidden="true">→</span></a></li>
+      <li><a href="https://github.com/vdpenaranda" rel="me"><span class="dp-links__key">GITHUB</span><span class="dp-links__url">github.com/vdpenaranda</span><span class="dp-links__go" aria-hidden="true">→</span></a></li>
+      <li><a href="https://www.youtube.com/@buhaybeta" rel="me"><span class="dp-links__key">YOUTUBE</span><span class="dp-links__url">youtube.com/@buhaybeta</span><span class="dp-links__go" aria-hidden="true">→</span></a></li>
+      <li><a href="https://www.linkedin.com/in/davepenaranda" rel="me"><span class="dp-links__key">LINKEDIN</span><span class="dp-links__url">linkedin.com/in/davepenaranda</span><span class="dp-links__go" aria-hidden="true">→</span></a></li>
+    </ul></div>
+    </section>
+  </div>
+  <p class="dp-eof" aria-hidden="true">EOF · CONTACT.TXT · 07/07</p>
+</section>
+<footer class="dp-footer">
+  <span class="dp-micro">© 2026 Dave Peñaranda · DP.SYS v2.0</span>
+  <span class="dp-micro">Built in Metro Manila · UTC+8</span>
+  <span class="dp-footer__code" aria-hidden="true"><span class="dp-barcode"></span><span class="dp-micro">DP-2026-1207 · EOF</span></span>
+</footer>
+<div class="dp-keys"><span class="dp-key"><kbd class="dp-kbd">A</kbd>About</span><span class="dp-key"><kbd class="dp-kbd">N</kbd>Now</span><span class="dp-key"><kbd class="dp-kbd">W</kbd>Work</span><span class="dp-key"><kbd class="dp-kbd">H</kbd>History</span><span class="dp-key"><kbd class="dp-kbd">S</kbd>Skills</span><span class="dp-key"><kbd class="dp-kbd">C</kbd>Contact</span><span class="dp-key"><kbd class="dp-kbd">T</kbd>Theme</span></div>
+</div></main>
+<script>
+document.addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==="t"||e.key==="T"){const n=document.documentElement.dataset.theme==="night"?"paper":"night";document.documentElement.dataset.theme=n;try{localStorage.setItem("dp-theme",n)}catch(_){}}});
+</script>
+<script>
+(()=>{const menu=document.querySelector('.dp-menu--site');if(!menu)return;
+const links=[...menu.querySelectorAll('.dp-menu__item')],meter=menu.querySelector('.dp-menu__meter');
+const secs=[...document.querySelectorAll('#page [data-section]')];
+function upd(){const y=innerHeight*0.35;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}
+const max=document.getElementById('page').offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,scrollY/max));
+menu.style.setProperty('--scroll',p.toFixed(4));
+const nav=cur.dataset.nav;links.forEach(a=>{const on=a.hash==='#'+nav;if(on){if(!a.hasAttribute('aria-current')){a.setAttribute('aria-current','location');menu.scrollLeft=Math.max(0,a.offsetLeft-24)}}else a.removeAttribute('aria-current')});
+if(meter)meter.textContent='§ '+cur.dataset.section+'/07 · '+String(Math.round(p*100)).padStart(3,'0')+'%';}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const a=links.find(l=>l.dataset.key===e.key.toLowerCase());if(a){e.preventDefault();a.click()}});})();
+</script></body></html>
