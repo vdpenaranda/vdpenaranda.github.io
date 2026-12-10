@@ -178,6 +178,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .dp-stack { display: grid; gap: var(--space-4); }
 .dp-stack > .dp-proj:nth-child(2) { margin-left: var(--space-5); }
 .dp-stack > .dp-proj:nth-child(3) { margin-left: var(--space-3); }
+.dp-stack > .dp-proj:nth-child(4) { margin-left: var(--space-5); }
 @media (max-width: 860px) { .dp-stack > .dp-proj { margin-left: 0 !important; } }
 
 /* Selected work gallery */
@@ -409,16 +410,25 @@ html { scroll-behavior: smooth; }
   <div class="dp-section__head"><h2 class="dp-section__title" id="now-title">What I'm into lately.</h2></div>
   <div class="dp-grid" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
     <div>
-      <p class="dp-hero__lead" style="font-size:19px;line-height:30px">Fixing small, daily annoyances with scripts, and designing this site from scratch.</p>
+      <p class="dp-hero__lead" style="font-size:19px;line-height:30px">Turning astronomy data into art, fixing small daily annoyances with scripts, and designing this site from scratch.</p>
       <p style="margin:0 0 24px">It's the same instinct as support work: find out why something misbehaves, then make it stop, and write down how.</p>
       <div class="dp-glass" style="display:inline-block;padding:12px 16px">
-        <div class="dp-numeral" style="font-size:44px;line-height:44px">3</div>
+        <div class="dp-numeral" style="font-size:44px;line-height:44px">4</div>
         <div class="dp-micro">Recent projects</div>
       </div>
     </div>
     <div class="dp-stack">
       <article class="dp-window dp-window--sm dp-proj">
-        <div class="dp-window__bar"><span class="dp-window__title">SPOTLIGHT.SH</span><span class="dp-window__meta">01</span></div>
+        <div class="dp-window__bar"><span class="dp-window__title">BIRTHSKY.PY</span><span class="dp-window__meta">01</span></div>
+        <div class="dp-window__body">
+          <p class="dp-micro" style="margin:0 0 6px">Python · SVG · Skyfield · Dec 2026</p>
+          <h3 class="dp-h2" style="font-size:18px;line-height:26px">birth-sky-generator</h3>
+          <p style="margin:8px 0 12px;font-size:15px;line-height:24px">The real sky the moment I was born, every star and planet where it actually was, drawn like an old star atlas. Checked against a professional astronomy library to within 0.14°. <a href="#work">See the designs</a>.</p>
+          <a class="dp-btn dp-btn--quiet" href="https://github.com/vdpenaranda/birth-sky-generator"> github.com/vdpenaranda/birth-sky-generator </a>
+        </div>
+      </article>
+      <article class="dp-window dp-window--sm dp-proj">
+        <div class="dp-window__bar"><span class="dp-window__title">SPOTLIGHT.SH</span><span class="dp-window__meta">02</span></div>
         <div class="dp-window__body">
           <p class="dp-micro" style="margin:0 0 6px">Shell · Dec 2026</p>
           <h3 class="dp-h2" style="font-size:18px;line-height:26px">recenter-spotlight</h3>
@@ -427,7 +437,7 @@ html { scroll-behavior: smooth; }
         </div>
       </article>
       <article class="dp-window dp-window--sm dp-proj">
-        <div class="dp-window__bar"><span class="dp-window__title">DISPLAY.PY</span><span class="dp-window__meta">02</span></div>
+        <div class="dp-window__bar"><span class="dp-window__title">DISPLAY.PY</span><span class="dp-window__meta">03</span></div>
         <div class="dp-window__body">
           <p class="dp-micro" style="margin:0 0 6px">Python · CoreGraphics · launchd · Dec 2026</p>
           <h3 class="dp-h2" style="font-size:18px;line-height:26px">imac-auto-display-switch</h3>
@@ -436,7 +446,7 @@ html { scroll-behavior: smooth; }
         </div>
       </article>
       <article class="dp-window dp-window--sm dp-proj">
-        <div class="dp-window__bar"><span class="dp-window__title">DP.SYS</span><span class="dp-window__meta">03</span></div>
+        <div class="dp-window__bar"><span class="dp-window__title">DP.SYS</span><span class="dp-window__meta">04</span></div>
         <div class="dp-window__body">
           <p class="dp-micro" style="margin:0 0 6px">HTML · CSS · 2026</p>
           <h3 class="dp-h2" style="font-size:18px;line-height:26px">This site</h3>
@@ -451,14 +461,57 @@ html { scroll-behavior: smooth; }
   <span class="dp-micro dp-folio dp-deco" aria-hidden="true">DP.SYS — 03/07 — WORK.DIR</span>
   <span class="dp-cross" style="left:8px;top:-24px" aria-hidden="true"></span><span class="dp-cross" style="right:8px;top:-24px" aria-hidden="true"></span>
   <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
-    <span class="dp-micro dp-slash">03 — Selected work</span><span class="dp-micro">Guides · research · graphic design · generative art</span>
+    <span class="dp-micro dp-slash">03 — Selected work</span><span class="dp-micro">Generative art · guides · research · graphic design</span>
   </div>
   <div class="dp-section__head"><h2 class="dp-section__title" id="work-title">Things I've made.</h2></div>
+  <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 8px">
+    <span class="dp-micro dp-slash">Featured · Personal project · Birth sky generator · 2026</span>
+    <a class="dp-btn dp-btn--quiet" href="https://github.com/vdpenaranda/birth-sky-generator"> Code on GitHub </a>
+  </div>
+  <article class="dp-feature" style="align-items:start;margin-bottom:var(--space-5)" aria-labelledby="sky-title">
+    <div>
+      <h3 class="dp-section__title" id="sky-title" style="font-size:32px;line-height:40px">The sky the moment I was born, drawn like an old star atlas</h3>
+      <p class="dp-hero__lead" style="font-size:18px;line-height:28px;margin:16px 0 0">Most birth-sky posters are decoration. I wanted mine to be right. A Python generator works out where every star and planet was above Samar at 4:00 PM on 10 March 1990, then draws it in gold line work after 17th-century celestial atlases, as a poster, a desktop wallpaper and an iPhone lock and home screen.</p>
+    </div>
+    <div>
+      <div class="dp-stats">
+        <div class="dp-glass"><div class="dp-numeral" style="font-size:40px;line-height:40px">0.14°</div><div class="dp-micro">Max error vs. Skyfield</div></div>
+        <div class="dp-glass"><div class="dp-numeral" style="font-size:40px;line-height:40px">2,562</div><div class="dp-micro">Stars above the horizon</div></div>
+        <div class="dp-glass"><div class="dp-numeral" style="font-size:40px;line-height:40px">8</div><div class="dp-micro">Planets at true positions</div></div>
+      </div>
+      <p style="max-width:68ch;margin:20px 0 0">Star positions come from the Hipparcos catalog and were checked against Skyfield, a professional astronomy library. Planet positions come from NASA JPL's DE421 ephemeris. The data turned up details the designs keep: Saturn, Uranus and Neptune bunched together opposite Jupiter, the Sun in Aquarius rather than the Pisces of horoscopes, and a nearly full Moon in Leo.</p>
+      <p class="dp-micro dp-muted" style="margin:12px 0 0">Concept and art direction by me · drawing code written with Claude (Anthropic) to my direction</p>
+    </div>
+  </article>
+  <div class="dp-sky">
+      <a class="dp-window dp-shot" href="https://github.com/vdpenaranda/birth-sky-generator/blob/main/images/full/desktop-4480x2520.png">
+        <div class="dp-window__bar"><span class="dp-window__title">DESKTOP.PNG</span><span class="dp-window__meta">4480 × 2520</span></div>
+        <img src="assets/img/birth-sky-desktop.jpg" alt="Desktop wallpaper: the real sky over Samar with the planets at their true positions drawn in engraved gold, half of a top-down solar system on each screen edge, and atlas-style labels" width="1600" height="900" loading="lazy">
+        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 01</span><span class="dp-shot__t">Desktop wallpaper, sized for the 24-inch iMac</span></div>
+      </a>
+      <div class="dp-sky__row">
+        <a class="dp-window dp-shot" href="https://github.com/vdpenaranda/birth-sky-generator/blob/main/images/full/poster-3600x4800.png">
+          <div class="dp-window__bar"><span class="dp-window__title">POSTER.PNG</span><span class="dp-window__meta">3:4</span></div>
+          <img src="assets/img/birth-sky-poster.jpg" alt="Poster: a planisphere of the birth sky with compass and degree rings above a short dedication" width="600" height="800" loading="lazy">
+          <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 02</span><span class="dp-shot__t">Print poster</span></div>
+        </a>
+        <a class="dp-window dp-shot" href="https://github.com/vdpenaranda/birth-sky-generator/blob/main/images/full/iphone-lock-1320x2868.png">
+          <div class="dp-window__bar"><span class="dp-window__title">LOCK.PNG</span></div>
+          <img src="assets/img/birth-sky-lock.jpg" alt="iPhone lock screen: the birth sky filling the screen with the engraved Sun and planets" width="480" height="1043" loading="lazy">
+          <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 03</span><span class="dp-shot__t">iPhone lock screen</span></div>
+        </a>
+        <a class="dp-window dp-shot" href="https://github.com/vdpenaranda/birth-sky-generator/blob/main/images/full/iphone-home-1320x2868.png">
+          <div class="dp-window__bar"><span class="dp-window__title">HOME.PNG</span></div>
+          <img src="assets/img/birth-sky-home.jpg" alt="iPhone home screen: the same sky as a constellation map alone" width="480" height="1043" loading="lazy">
+          <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 04</span><span class="dp-shot__t">iPhone home screen</span></div>
+        </a>
+      </div>
+  </div>
 
-  <article class="dp-feature" aria-labelledby="feat">
+  <article class="dp-feature" style="margin-top:96px" aria-labelledby="feat">
     <div class="dp-fan" aria-hidden="false"><img class="dp-fan__p" style="--i:0" src="assets/img/img-bcee270749.jpg" alt="Cover: Essential Online Business Tools Checklist for Entrepreneurs" width="480" height="679" loading="lazy"><img class="dp-fan__p" style="--i:1" src="assets/img/img-5c4a7507bb.jpg" alt="Table of contents" width="480" height="679" loading="lazy"><img class="dp-fan__p" style="--i:2" src="assets/img/img-0deb812d28.jpg" alt="Social media scheduling checklist" width="480" height="679" loading="lazy"><img class="dp-fan__p" style="--i:3" src="assets/img/img-e0835021a3.jpg" alt="Tool comparison page" width="480" height="679" loading="lazy"></div>
     <div class="dp-feature__text">
-      <p class="dp-micro dp-slash" style="margin:0 0 12px">Featured · The Virtual Hub PH · 2022</p>
+      <p class="dp-micro dp-slash" style="margin:0 0 12px">Guide · The Virtual Hub PH · 2022</p>
       <h3 class="dp-section__title" id="feat" style="font-size:32px;line-height:40px">Essential Online Business Tools Checklist for Entrepreneurs</h3>
       <p class="dp-hero__lead" style="font-size:18px;line-height:28px;margin:16px 0 20px">A 29-page guide for small business owners working with a virtual assistant: which tools to use, what each is good and bad at, and what it costs.</p>
       <div class="dp-stats">
@@ -515,74 +568,31 @@ html { scroll-behavior: smooth; }
       <a class="dp-window dp-shot" href="https://drive.google.com/file/d/1IchQZN12_chv9SYpguHjHRG-LttzGEIw/view">
         <div class="dp-window__bar"><span class="dp-window__title">ROADMAP.PNG</span></div>
         <img src="assets/img/img-444c7bf5bd.jpg" alt="Infographic: How to create a career roadmap" width="480" height="600" loading="lazy">
-        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 01</span><span class="dp-shot__t">How to create a career roadmap</span></div>
+        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 05</span><span class="dp-shot__t">How to create a career roadmap</span></div>
       </a>
       <a class="dp-window dp-shot" href="https://drive.google.com/file/d/1IOCrlQSTNOI6eJ5YkzLiPg3lx48lPnye/view">
         <div class="dp-window__bar"><span class="dp-window__title">LAIDOFF.PNG</span></div>
         <img src="assets/img/img-4fa85eab72.jpg" alt="Infographic: You're laid off. What's next?" width="480" height="600" loading="lazy">
-        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 02</span><span class="dp-shot__t">You're laid off. What's next?</span></div>
+        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 06</span><span class="dp-shot__t">You're laid off. What's next?</span></div>
       </a>
       <a class="dp-window dp-shot" href="https://drive.google.com/file/d/1YVhgU0SAW8NW6nMlePV5HGuJVkbY0-Jh/view">
         <div class="dp-window__bar"><span class="dp-window__title">ATTITUDE.PNG</span></div>
         <img src="assets/img/img-e887f989d0.jpg" alt="Infographic: 7 benefits of a positive work attitude" width="480" height="600" loading="lazy">
-        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 03</span><span class="dp-shot__t">7 benefits of a positive work attitude</span></div>
+        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 07</span><span class="dp-shot__t">7 benefits of a positive work attitude</span></div>
       </a>
       <a class="dp-window dp-shot" href="https://drive.google.com/file/d/14sq3DDO5A4KF3N1Y4XPIBM01fa5JB_E3/view">
         <div class="dp-window__bar"><span class="dp-window__title">HATEJOB.PNG</span></div>
         <img src="assets/img/img-6fcd382419.jpg" alt="Infographic: 6 tips when you hate your job" width="480" height="600" loading="lazy">
-        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 04</span><span class="dp-shot__t">6 tips when you hate your job</span></div>
+        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 08</span><span class="dp-shot__t">6 tips when you hate your job</span></div>
       </a>
       <a class="dp-window dp-shot" href="https://drive.google.com/file/d/1AehLwOOAQv5lEXqv0nXgkPZvEya-VcJb/view">
         <div class="dp-window__bar"><span class="dp-window__title">CHANGE.PNG</span></div>
         <img src="assets/img/img-14ef09a2b2.jpg" alt="Infographic: How to change careers" width="480" height="600" loading="lazy">
-        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 05</span><span class="dp-shot__t">How to change careers</span></div>
+        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 09</span><span class="dp-shot__t">How to change careers</span></div>
       </a>
       
   </div>
 
-  <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin:96px 0 8px">
-    <span class="dp-micro dp-slash">Personal project · Birth sky generator · 2026</span>
-    <a class="dp-btn dp-btn--quiet" href="https://github.com/vdpenaranda/birth-sky-generator"> Code on GitHub </a>
-  </div>
-  <article class="dp-feature" style="align-items:start;margin-bottom:var(--space-5)" aria-labelledby="sky-title">
-    <div>
-      <h3 class="dp-section__title" id="sky-title" style="font-size:32px;line-height:40px">The sky the moment I was born, drawn like an old star atlas</h3>
-      <p class="dp-hero__lead" style="font-size:18px;line-height:28px;margin:16px 0 0">Most birth-sky posters are decoration. I wanted mine to be right. A Python generator works out where every star and planet was above Samar at 4:00 PM on 10 March 1990, then draws it in gold line work after 17th-century celestial atlases, as a poster, a desktop wallpaper and an iPhone lock and home screen.</p>
-    </div>
-    <div>
-      <div class="dp-stats">
-        <div class="dp-glass"><div class="dp-numeral" style="font-size:40px;line-height:40px">0.14°</div><div class="dp-micro">Max error vs. Skyfield</div></div>
-        <div class="dp-glass"><div class="dp-numeral" style="font-size:40px;line-height:40px">2,562</div><div class="dp-micro">Stars above the horizon</div></div>
-        <div class="dp-glass"><div class="dp-numeral" style="font-size:40px;line-height:40px">8</div><div class="dp-micro">Planets at true positions</div></div>
-      </div>
-      <p style="max-width:68ch;margin:20px 0 0">Star positions come from the Hipparcos catalog and were checked against Skyfield, a professional astronomy library. Planet positions come from NASA JPL's DE421 ephemeris. The data turned up details the designs keep: Saturn, Uranus and Neptune bunched together opposite Jupiter, the Sun in Aquarius rather than the Pisces of horoscopes, and a nearly full Moon in Leo.</p>
-      <p class="dp-micro dp-muted" style="margin:12px 0 0">Concept and art direction by me · drawing code written with Claude (Anthropic) to my direction</p>
-    </div>
-  </article>
-  <div class="dp-sky">
-      <a class="dp-window dp-shot" href="https://github.com/vdpenaranda/birth-sky-generator/blob/main/images/full/desktop-4480x2520.png">
-        <div class="dp-window__bar"><span class="dp-window__title">DESKTOP.PNG</span><span class="dp-window__meta">4480 × 2520</span></div>
-        <img src="assets/img/birth-sky-desktop.jpg" alt="Desktop wallpaper: the real sky over Samar with the planets at their true positions drawn in engraved gold, half of a top-down solar system on each screen edge, and atlas-style labels" width="1600" height="900" loading="lazy">
-        <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 06</span><span class="dp-shot__t">Desktop wallpaper, sized for the 24-inch iMac</span></div>
-      </a>
-      <div class="dp-sky__row">
-        <a class="dp-window dp-shot" href="https://github.com/vdpenaranda/birth-sky-generator/blob/main/images/full/poster-3600x4800.png">
-          <div class="dp-window__bar"><span class="dp-window__title">POSTER.PNG</span><span class="dp-window__meta">3:4</span></div>
-          <img src="assets/img/birth-sky-poster.jpg" alt="Poster: a planisphere of the birth sky with compass and degree rings above a short dedication" width="600" height="800" loading="lazy">
-          <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 07</span><span class="dp-shot__t">Print poster</span></div>
-        </a>
-        <a class="dp-window dp-shot" href="https://github.com/vdpenaranda/birth-sky-generator/blob/main/images/full/iphone-lock-1320x2868.png">
-          <div class="dp-window__bar"><span class="dp-window__title">LOCK.PNG</span></div>
-          <img src="assets/img/birth-sky-lock.jpg" alt="iPhone lock screen: the birth sky filling the screen with the engraved Sun and planets" width="480" height="1043" loading="lazy">
-          <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 08</span><span class="dp-shot__t">iPhone lock screen</span></div>
-        </a>
-        <a class="dp-window dp-shot" href="https://github.com/vdpenaranda/birth-sky-generator/blob/main/images/full/iphone-home-1320x2868.png">
-          <div class="dp-window__bar"><span class="dp-window__title">HOME.PNG</span></div>
-          <img src="assets/img/birth-sky-home.jpg" alt="iPhone home screen: the same sky as a constellation map alone" width="480" height="1043" loading="lazy">
-          <div class="dp-shot__cap"><span class="dp-micro dp-fig">Fig. 09</span><span class="dp-shot__t">iPhone home screen</span></div>
-        </a>
-      </div>
-  </div>
   <p class="dp-eof" aria-hidden="true">EOF · WORK.DIR · 03/07</p>
 </section></div><div class="dp-canvas" id="history" data-section="04" data-nav="history" style="padding:64px 0">
 <section class="dp-section" style="margin:0 auto;position:relative" aria-labelledby="history-title">
