@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://vdpenaranda.github.io/">
 <meta property="og:title" content="Dave Peñaranda · Support, process and small tools"><meta property="og:type" content="profile"><meta property="og:url" content="https://vdpenaranda.github.io/"><meta property="og:description" content="Dave Peñaranda, Metro Manila. Fourteen years in customer support, operations and process work, from payouts and 1099 tax forms to small tools. Work, history and contact."><meta property="og:image" content="https://vdpenaranda.github.io/assets/img/og-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dave Peñaranda: support, process and small tools"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Dave Peñaranda", "alternateName": "Vincent Dave Peñaranda", "url": "https://vdpenaranda.github.io/", "image": "https://vdpenaranda.github.io/assets/img/dave-portrait-newsprint.jpg", "jobTitle": "Support, process and small tools", "address": {"@type": "PostalAddress", "addressLocality": "Metro Manila", "addressCountry": "PH"}, "sameAs": ["https://www.linkedin.com/in/davepenaranda", "https://github.com/vdpenaranda", "https://www.youtube.com/@buhaybeta"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Dave Peñaranda", "alternateName": "Vincent Dave Peñaranda", "url": "https://vdpenaranda.github.io/", "image": "https://vdpenaranda.github.io/assets/img/dave-portrait-newsprint.jpg", "jobTitle": "Support, process and small tools", "address": {"@type": "PostalAddress", "addressLocality": "Metro Manila", "addressCountry": "PH"}, "sameAs": ["https://www.linkedin.com/in/davepenaranda", "https://github.com/vdpenaranda", "https://www.youtube.com/@buhaybeta", "https://buymeacoffee.com/daev"]}</script>
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%233a4a78%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27monospace%27 font-size=%2714%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EDP%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fonts.css">
@@ -364,8 +364,24 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .dp-docs > .dp-doc { transition: none; } }
 .dp-menu--site { width: min(calc(var(--page-max) - 2px), calc(100% - 2 * var(--space-4) - 2px)); max-width: none; }
 @media (max-width: 860px) { .dp-menu--site { width: calc(100% - 2 * var(--space-3) - 2px); } }
-.dp-canvas--page { background: var(--surface); }
-.dp-page-dots { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle, var(--dot) 1px, transparent 1.5px) 0 0 / var(--dot-pitch) var(--dot-pitch); }
+.dp-canvas--page { background: transparent; }
+.dp-canvas--page::before { content: none; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(55% 60% at 12% 8%, var(--aura-1), transparent 70%),
+    radial-gradient(45% 55% at 88% 22%, var(--aura-3), transparent 72%),
+    radial-gradient(60% 55% at 62% 100%, var(--aura-2), transparent 70%); }
+[data-theme='night'] .dp-barcode { opacity: 1; }
+:root,[data-theme='paper']{--dot-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='1.25' fill='%2317171c' fill-opacity='.15'/%3E%3C/svg%3E");}
+[data-theme='night']{--dot-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='1.25' fill='%23ebe8de' fill-opacity='.12'/%3E%3C/svg%3E");}
+.dp-page-dots { position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: var(--dot-img); background-repeat: repeat; background-size: var(--dot-pitch) var(--dot-pitch); background-position: -12px -12px; }
+/* Buy Me a Coffee button: the coffee page's own yellow, dark text in both themes */
+.dp-btn--coffee, .dp-btn--coffee:hover, .dp-btn--coffee:focus-visible { background: #ffdd00; color: #17171c; border-color: var(--line); }
+[data-theme='night'] .dp-btn--coffee { border-color: #ffdd00; }
+@media (max-width: 860px) {
+  .dp-hero__actions > .dp-btn--primary { margin-right: 0; }
+  .dp-hero__actions > .dp-btn--coffee { margin-right: 100%; margin-bottom: var(--space-3); flex-shrink: 0; white-space: nowrap; }
+}
 </style></head><body>
 <main id="page" class="dp-canvas dp-canvas--page"><div class="dp-page-dots" aria-hidden="true"></div><div class="dp-page-ruler" aria-hidden="true"></div><div class="dp-canvas" id="top" data-section="00" style="min-height:800px">
 <nav class="dp-menu dp-menu--float dp-menu--site" aria-label="Main">
@@ -410,10 +426,11 @@ html { scroll-behavior: smooth; }
     <header class="dp-hero__text" style="position:absolute;left:96px;top:96px;width:540px;z-index:2">
       <p class="dp-hero__prompt">C:\&gt; <b>whoami</b></p>
       <h1 class="dp-hero__name" style="font-size:80px;line-height:80px">Dave<br>Peñaranda<span class="dp-cursor" aria-hidden="true"></span></h1>
-      <p class="dp-hero__role">Support, process and small tools <span>· Research · Technical writing · Graphic design · Scripting</span></p>
-      <p class="dp-hero__lead" style="max-width:30ch;font-size:19px;line-height:30px;margin-bottom:24px">Most support problems are really explanation problems. I work out why, and write it down.</p>
+      <p class="dp-hero__role">Support, process and small tools <span>· Research · Technical writing · Graphic design · Vibe coding</span></p>
+      <p class="dp-hero__lead" style="max-width:30ch;font-size:19px;line-height:30px;margin-bottom:24px">Curious by nature, a tinkerer by habit. When something&#39;s off, I dig into why, then build a small fix with AI and share it, in case it helps someone else too.</p>
       <div class="dp-hero__actions">
         <a class="dp-btn dp-btn--primary" href="mailto:vdpenaranda@gmail.com"><span><u>E</u>mail me</span></a>
+        <a class="dp-btn dp-btn--coffee" href="https://buymeacoffee.com/daev"><span aria-hidden="true">☕</span><span>Buy me a coffee</span></a>
         <a class="dp-btn dp-btn--quiet" href="#history"> See work history </a>
         <a class="dp-btn dp-btn--quiet" href="https://github.com/vdpenaranda"> GitHub </a>
         <a class="dp-btn dp-btn--quiet" href="https://www.youtube.com/@buhaybeta"> YouTube </a>
@@ -427,14 +444,14 @@ html { scroll-behavior: smooth; }
   <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
     <span class="dp-micro dp-slash">01 — About</span><span class="dp-micro">Metro Manila · since 2012</span>
   </div>
-  <div class="dp-section__head"><h2 class="dp-section__title" id="about-title">Most support problems are explanation problems.</h2></div>
+  <div class="dp-section__head"><h2 class="dp-section__title" id="about-title">I get curious when things break.</h2></div>
   <div class="dp-grid">
     <article class="dp-window">
       <div class="dp-window__bar"><span class="dp-window__title">ABOUT.TXT</span></div>
       <div class="dp-window__body">
-        <p style="margin:0 0 16px">My last few years were in fintech support, mostly on payments and the 1099 tax forms that go with them. When money doesn't show up where someone expects it, or a tax form has the wrong number on it, I'm usually the one working out why and explaining it in a way that makes sense.</p>
-        <p style="margin:0 0 16px">The system usually did something reasonable. Nobody told the customer. Tax forms are the worst for this, because people only look at them once a year, when they're already stressed.</p>
-        <p style="margin:0">I like writing things down so the next person doesn't have to ask.</p>
+        <p style="margin:0 0 16px">I&#39;ve spent fourteen years in support, operations and data work, most recently in fintech, on payouts and the 1099 tax forms that go with them. That work taught me that when something goes wrong, the useful part is finding out why, then explaining it so it makes sense.</p>
+        <p style="margin:0 0 16px">The same habit follows me home. When my Mac does something odd or a tool doesn&#39;t quite work, I poke at it until I understand it, then build a small fix with AI, like a one-key reset for a wandering Spotlight window or an automatic display switch for my iMac.</p>
+        <p style="margin:0">I share what I make on GitHub and YouTube, in case it saves someone else the same headache.</p>
       </div>
     </article>
     <div>
@@ -445,7 +462,7 @@ html { scroll-behavior: smooth; }
         <li><span class="dp-timeline__yr">2021</span><span>Sold software to medical practices at Curogram.</span></li>
         <li><span class="dp-timeline__yr">2023</span><span>Wrote digital adoption plans for 31 SMEs in Canada.</span></li>
         <li><span class="dp-timeline__yr">2024</span><span>Fintech support at Cognizant: payments and 1099s.</span></li>
-        <li aria-current="step"><span class="dp-timeline__yr">Now</span><span>Building small tools and this site.</span></li>
+        <li aria-current="step"><span class="dp-timeline__yr">Now</span><span>Tinkering, and building small tools with AI to share.</span></li>
       </ol>
     </div>
   </div>
@@ -913,6 +930,7 @@ html { scroll-behavior: smooth; }
       <li><a href="mailto:vdpenaranda@gmail.com"><span class="dp-links__key">EMAIL</span><span class="dp-links__url">vdpenaranda@gmail.com</span><span class="dp-links__go" aria-hidden="true">→</span></a></li>
       <li><a href="https://github.com/vdpenaranda" rel="me"><span class="dp-links__key">GITHUB</span><span class="dp-links__url">github.com/vdpenaranda</span><span class="dp-links__go" aria-hidden="true">→</span></a></li>
       <li><a href="https://www.youtube.com/@buhaybeta" rel="me"><span class="dp-links__key">YOUTUBE</span><span class="dp-links__url">youtube.com/@buhaybeta</span><span class="dp-links__go" aria-hidden="true">→</span></a></li>
+      <li><a href="https://buymeacoffee.com/daev" rel="me"><span class="dp-links__key">COFFEE</span><span class="dp-links__url">buymeacoffee.com/daev</span><span class="dp-links__go" aria-hidden="true">→</span></a></li>
       <li><a href="https://www.linkedin.com/in/davepenaranda" rel="me"><span class="dp-links__key">LINKEDIN</span><span class="dp-links__url">linkedin.com/in/davepenaranda</span><span class="dp-links__go" aria-hidden="true">→</span></a></li>
     </ul></div>
     </section>
