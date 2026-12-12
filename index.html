@@ -317,6 +317,34 @@ html { scroll-behavior: smooth; }
 .dp-toc li b{font-weight:500;display:block}
 .dp-toc li span{color:var(--ink-muted)}
 .dp-toc__note{margin:4px 0 0;font-size:11px}
+.dp-hist__hint { margin: 0 0 var(--space-3); }
+.dp-hist__row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) 7ch; gap: var(--space-3); width: 100%; text-align: left; font: inherit; font-family: var(--font-mono); font-size: 14px; line-height: 20px; color: var(--ink); background: transparent; border: 0; border-bottom: var(--border-1) solid var(--line-soft); border-radius: 0; padding: var(--space-2) var(--space-2) var(--space-2) 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: padding-left 80ms steps(2), background-color 80ms steps(2); }
+.dp-hist__row > span:last-child { white-space: nowrap; }
+.dp-hist__head { cursor: default; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; color: var(--ink-muted); padding-top: 0; border-bottom-color: var(--line); }
+.dp-hist__list .dp-hist__row:hover, .dp-hist__list .dp-hist__row.is-preview { background: var(--line-soft); padding-left: var(--space-2); }
+.dp-hist__list .dp-hist__row[aria-selected="true"] { background: var(--select); color: var(--on-select); padding-left: var(--space-2); }
+.dp-hist__list .dp-hist__row[aria-selected="true"] .dp-muted { color: inherit; }
+.dp-hist__list .dp-hist__row[aria-selected="true"] > span:first-child::before { content: "▸ "; }
+.dp-hist__list .dp-hist__row:focus-visible { outline-offset: -2px; }
+.dp-hist__panel[hidden] { display: none; }
+.dp-hist__panel:focus-visible { outline-offset: 4px; }
+.dp-hist__panel.is-in .dp-window { animation: dp-hist-in 160ms steps(4); }
+@keyframes dp-hist-in { from { transform: translate(6px, 6px); box-shadow: none; } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dp-hist__row { transition: none; } .dp-hist__panel.is-in .dp-window { animation: none; } }
+@media (max-width: 860px) { .dp-hist__row { font-size: 13px; gap: var(--space-2); grid-template-columns: minmax(0,1fr) minmax(0,1.1fr) 7ch; padding-top: 10px; padding-bottom: 10px; } .dp-hist__panels { scroll-margin-top: 72px; } }
+@media (hover: none) { .dp-hist__list .dp-hist__row:hover:not([aria-selected="true"]) { background: transparent; padding-left: 0; } }
+:root,[data-theme='paper']{--shadow-lift:10px 10px 0 0 #17171c, 0 40px 72px -24px rgba(23, 23, 28, 0.32);}
+[data-theme='night']{--shadow-lift:10px 10px 0 0 #000000, 0 40px 72px -24px rgba(0, 0, 0, 0.65);}
+.dp-window { transition: transform 120ms steps(3), box-shadow 120ms steps(3); }
+.dp-window:hover, .dp-window:focus-within { transform: translate(-4px, -4px); box-shadow: var(--shadow-lift); }
+@media (prefers-reduced-motion: reduce) { .dp-window { transition: none; } }
+.dp-btn--primary::after { content: ""; display: inline-block; width: .55em; height: 1.1em; vertical-align: -.2em; background: currentColor; animation: dp-blink 1.06s steps(1) infinite; }
+.dp-btn--quiet::before, .dp-btn--quiet::after { display: inline-block; animation: dp-brk-l 2.4s steps(1) infinite; }
+.dp-btn--quiet::after { animation-name: dp-brk-r; }
+@keyframes dp-brk-l { 0%, 64%, 100% { transform: none; color: var(--ink-muted); } 68%, 88% { transform: translateX(-4px); color: var(--select); } }
+@keyframes dp-brk-r { 0%, 64%, 100% { transform: none; color: var(--ink-muted); } 68%, 88% { transform: translateX(4px); color: var(--select); } }
+.dp-btn--quiet:hover::before, .dp-btn--quiet:hover::after { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .dp-btn--primary::after, .dp-btn--quiet::before, .dp-btn--quiet::after { animation: none; } .dp-btn--quiet::before, .dp-btn--quiet::after { color: var(--accent); } }
 </style></head><body>
 <main id="page" class="dp-canvas dp-canvas--page"><div class="dp-page-ruler" aria-hidden="true"></div><div class="dp-canvas" id="top" data-section="00" style="min-height:800px">
 <nav class="dp-menu dp-menu--float dp-menu--site" aria-label="Main">
@@ -603,39 +631,212 @@ html { scroll-behavior: smooth; }
     <span class="dp-micro">10 roles · 2012 → 2026</span>
   </div>
   <div class="dp-section__head"><h2 class="dp-section__title" id="history-title">Fourteen years of explaining things.</h2></div>
-  <div class="dp-grid" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">
-    <table class="dp-dir">
-      <thead><tr><th>Company</th><th>Role</th><th>Dates</th></tr></thead>
-      <tbody>
-        <tr><td>Cognizant</td><td>Senior Process Executive</td><td class="dp-muted">2024–26</td></tr>
-        <tr aria-selected="true"><td>Upside Business Consulting</td><td>Digital Adoption Analyst</td><td>2023–24</td></tr>
-        <tr><td>Curogram</td><td>Sales Account Manager</td><td class="dp-muted">2023</td></tr>
-        <tr><td>Gustin Quon</td><td>Grant Coordinator</td><td class="dp-muted">2022–23</td></tr>
-        <tr><td>The Virtual Hub PH</td><td>Operations Support</td><td class="dp-muted">2022–23</td></tr>
-        <tr><td>Curogram</td><td>Inbound Sales Representative</td><td class="dp-muted">2021–22</td></tr>
-        <tr><td>Dreamscape Networks</td><td>Operations Analyst</td><td class="dp-muted">2019–21</td></tr>
-        <tr><td>Google</td><td>Knowledge Graph Contributor</td><td class="dp-muted">2017–19</td></tr>
-        <tr><td>ePerformax</td><td>Customer Care Professional</td><td class="dp-muted">2013</td></tr>
-        <tr><td>Expert Global Solutions</td><td>Provider Services Associate</td><td class="dp-muted">2012–13</td></tr>
-      </tbody>
-    </table>
-    <div style="position:relative;padding-top:24px">
-      <article class="dp-window">
-        <div class="dp-window__bar"><span class="dp-window__title">UPSIDE.TXT</span><span class="dp-window__meta">02/10</span></div>
-        <div class="dp-window__body">
-          <p class="dp-micro" style="margin:0 0 8px">Dec 2023 – Feb 2024 · Winnipeg, Canada</p>
-          <h3 class="dp-h2">Digital Adoption Analyst and Technical Writer</h3>
-          <ul class="dp-list">
-            <li>Wrote Digital Adoption Plans for 31 small and medium businesses, aligned with ISED Canada requirements.</li>
-            <li>Assessed analytics, websites and tech stacks across industries.</li>
-            <li>Recommended CRM, automation and security tools on requirements, risk, integration and ROI.</li>
-          </ul>
-        </div>
-      </article>
-      <div class="dp-glass dp-stat-float" style="position:absolute;right:-16px;bottom:-40px;padding:12px 16px">
-        <div class="dp-numeral" style="font-size:44px;line-height:44px">31</div>
-        <div class="dp-micro">Adoption plans written</div>
+  <div class="dp-grid dp-hist" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">
+    <div class="dp-hist__dir">
+      <p class="dp-micro dp-muted dp-hist__hint" id="hist-hint">› Hover or tap a role to open it. Arrow keys work too.</p>
+      <div class="dp-hist__row dp-hist__head" aria-hidden="true"><span>Company</span><span>Role</span><span>Dates</span></div>
+      <div class="dp-hist__list" role="tablist" aria-orientation="vertical" aria-label="Roles" aria-describedby="hist-hint">
+        <button class="dp-hist__row" role="tab" id="hist-t-cognizant" aria-controls="hist-p-cognizant" aria-selected="true" type="button"><span>Cognizant</span><span>Senior Process Executive</span><span class="dp-muted">2024–26</span></button>
+        <button class="dp-hist__row" role="tab" id="hist-t-upside" aria-controls="hist-p-upside" aria-selected="false" tabindex="-1" type="button"><span>Upside Business Consulting</span><span>Digital Adoption Analyst</span><span class="dp-muted">2023–24</span></button>
+        <button class="dp-hist__row" role="tab" id="hist-t-curogram-sam" aria-controls="hist-p-curogram-sam" aria-selected="false" tabindex="-1" type="button"><span>Curogram</span><span>Sales Account Manager</span><span class="dp-muted">2023</span></button>
+        <button class="dp-hist__row" role="tab" id="hist-t-gustin" aria-controls="hist-p-gustin" aria-selected="false" tabindex="-1" type="button"><span>Gustin Quon</span><span>Grant Coordinator</span><span class="dp-muted">2022–23</span></button>
+        <button class="dp-hist__row" role="tab" id="hist-t-vhub" aria-controls="hist-p-vhub" aria-selected="false" tabindex="-1" type="button"><span>The Virtual Hub Ltd</span><span>Operations Support</span><span class="dp-muted">2022–23</span></button>
+        <button class="dp-hist__row" role="tab" id="hist-t-curogram-isr" aria-controls="hist-p-curogram-isr" aria-selected="false" tabindex="-1" type="button"><span>Curogram</span><span>Inbound Sales Representative</span><span class="dp-muted">2021–22</span></button>
+        <button class="dp-hist__row" role="tab" id="hist-t-dreamscape" aria-controls="hist-p-dreamscape" aria-selected="false" tabindex="-1" type="button"><span>Dreamscape Networks</span><span>Operations Analyst</span><span class="dp-muted">2019–21</span></button>
+        <button class="dp-hist__row" role="tab" id="hist-t-google" aria-controls="hist-p-google" aria-selected="false" tabindex="-1" type="button"><span>Google</span><span>Knowledge Graph Contributor</span><span class="dp-muted">2017–19</span></button>
+        <button class="dp-hist__row" role="tab" id="hist-t-eperformax" aria-controls="hist-p-eperformax" aria-selected="false" tabindex="-1" type="button"><span>ePerformax</span><span>Customer Care Professional</span><span class="dp-muted">2013</span></button>
+        <button class="dp-hist__row" role="tab" id="hist-t-egs" aria-controls="hist-p-egs" aria-selected="false" tabindex="-1" type="button"><span>Expert Global Solutions</span><span>Provider Services Associate</span><span class="dp-muted">2012–13</span></button>
       </div>
+    </div>
+    <div class="dp-hist__panels" style="position:relative;padding-top:24px">
+
+      <div class="dp-hist__panel" role="tabpanel" id="hist-p-cognizant" aria-labelledby="hist-t-cognizant" tabindex="0">
+        <article class="dp-window">
+          <div class="dp-window__bar"><span class="dp-window__title">COGNIZANT.TXT</span><span class="dp-window__meta">01/10</span></div>
+          <div class="dp-window__body">
+            <p class="dp-micro" style="margin:0 0 8px">Mar 2024 – 2026 · Quezon City · Supporting a global fintech leader</p>
+            <h3 class="dp-h2">Senior Process Executive</h3>
+            <ul class="dp-list">
+              <li>Supported 100+ merchants, partners and platform users a week by email, chat and tickets.</li>
+              <li>Investigated account, payout, verification and payment questions, including 1099 tax forms.</li>
+              <li>Kept SLA adherence above 95% while handling high-priority escalations.</li>
+            </ul>
+          </div>
+        </article>
+        <div class="dp-glass dp-stat-float" style="position:absolute;right:-16px;bottom:-40px;padding:12px 16px">
+          <div class="dp-numeral" style="font-size:44px;line-height:44px">95%+</div>
+          <div class="dp-micro">SLA adherence</div>
+        </div>
+      </div>
+
+      <div class="dp-hist__panel" role="tabpanel" id="hist-p-upside" aria-labelledby="hist-t-upside" tabindex="0" hidden>
+        <article class="dp-window">
+          <div class="dp-window__bar"><span class="dp-window__title">UPSIDE.TXT</span><span class="dp-window__meta">02/10</span></div>
+          <div class="dp-window__body">
+            <p class="dp-micro" style="margin:0 0 8px">Dec 2023 – Feb 2024 · Winnipeg, Canada (remote) · Consultant</p>
+            <h3 class="dp-h2">Digital Adoption Analyst and Technical Writer</h3>
+            <ul class="dp-list">
+              <li>Wrote Digital Adoption Plans for 31 small and medium businesses, aligned with ISED Canada requirements.</li>
+              <li>Assessed analytics, websites and tech stacks across industries.</li>
+              <li>Worked with owners to get access to their analytics, CRM and operational data.</li>
+              <li>Recommended CRM, automation and security tools on requirements, risk, integration and ROI.</li>
+            </ul>
+          </div>
+        </article>
+        <div class="dp-glass dp-stat-float" style="position:absolute;right:-16px;bottom:-40px;padding:12px 16px">
+          <div class="dp-numeral" style="font-size:44px;line-height:44px">31</div>
+          <div class="dp-micro">Adoption plans written</div>
+        </div>
+      </div>
+
+      <div class="dp-hist__panel" role="tabpanel" id="hist-p-curogram-sam" aria-labelledby="hist-t-curogram-sam" tabindex="0" hidden>
+        <article class="dp-window">
+          <div class="dp-window__bar"><span class="dp-window__title">CUROGRAM.TXT</span><span class="dp-window__meta">03/10</span></div>
+          <div class="dp-window__body">
+            <p class="dp-micro" style="margin:0 0 8px">Apr 2023 – Jul 2023 · Remote · Independent contractor</p>
+            <h3 class="dp-h2">Sales Account Manager</h3>
+            <ul class="dp-list">
+              <li>Managed a pipeline of more than $400,000 in annual recurring revenue opportunities.</li>
+              <li>Ran 10 to 20 discovery calls and product demos a week.</li>
+              <li>Kept CRM records and forecasts accurate across 50+ active opportunities.</li>
+              <li>Worked with implementation, support and integration teams to get new clients onboarded.</li>
+            </ul>
+          </div>
+        </article>
+        <div class="dp-glass dp-stat-float" style="position:absolute;right:-16px;bottom:-40px;padding:12px 16px">
+          <div class="dp-numeral" style="font-size:44px;line-height:44px">$400K+</div>
+          <div class="dp-micro">ARR pipeline managed</div>
+        </div>
+      </div>
+
+      <div class="dp-hist__panel" role="tabpanel" id="hist-p-gustin" aria-labelledby="hist-t-gustin" tabindex="0" hidden>
+        <article class="dp-window">
+          <div class="dp-window__bar"><span class="dp-window__title">GUSTIN.TXT</span><span class="dp-window__meta">04/10</span></div>
+          <div class="dp-window__body">
+            <p class="dp-micro" style="margin:0 0 8px">Jul 2022 – Apr 2023 · Remote</p>
+            <h3 class="dp-h2">Grant Coordinator</h3>
+            <ul class="dp-list">
+              <li>Coordinated grant work remotely, alongside my operations role in Cebu.</li>
+            </ul>
+          </div>
+        </article>
+        <div class="dp-glass dp-stat-float" style="position:absolute;right:-16px;bottom:-40px;padding:12px 16px">
+          <div class="dp-numeral" style="font-size:44px;line-height:44px">10</div>
+          <div class="dp-micro">Months in the role</div>
+        </div>
+      </div>
+
+      <div class="dp-hist__panel" role="tabpanel" id="hist-p-vhub" aria-labelledby="hist-t-vhub" tabindex="0" hidden>
+        <article class="dp-window">
+          <div class="dp-window__bar"><span class="dp-window__title">VHUB.TXT</span><span class="dp-window__meta">05/10</span></div>
+          <div class="dp-window__body">
+            <p class="dp-micro" style="margin:0 0 8px">May 2022 – Apr 2023 · Cebu City (hybrid) · The Virtual Hub Ltd</p>
+            <h3 class="dp-h2">Operations Support Assistant</h3>
+            <ul class="dp-list">
+              <li>Did virtual assistant work for the agency's third-party clients, as an employee.</li>
+              <li>Between client projects, worked for the agency directly as a content specialist: graphic design and social media posts.</li>
+            </ul>
+          </div>
+        </article>
+        <div class="dp-glass dp-stat-float" style="position:absolute;right:-16px;bottom:-40px;padding:12px 16px">
+          <div class="dp-numeral" style="font-size:44px;line-height:44px">12</div>
+          <div class="dp-micro">Months in the role</div>
+        </div>
+      </div>
+
+      <div class="dp-hist__panel" role="tabpanel" id="hist-p-curogram-isr" aria-labelledby="hist-t-curogram-isr" tabindex="0" hidden>
+        <article class="dp-window">
+          <div class="dp-window__bar"><span class="dp-window__title">CUROGRAM.TXT</span><span class="dp-window__meta">06/10</span></div>
+          <div class="dp-window__body">
+            <p class="dp-micro" style="margin:0 0 8px">May 2021 – Mar 2022 · Remote</p>
+            <h3 class="dp-h2">Inbound Sales Representative</h3>
+            <ul class="dp-list">
+              <li>Engaged inbound leads and turned them into prospects.</li>
+              <li>Booked prospects into demos of Curogram's software for medical practices.</li>
+              <li>Earned HubSpot Academy's Inbound Sales certification in January 2022.</li>
+            </ul>
+          </div>
+        </article>
+        <div class="dp-glass dp-stat-float" style="position:absolute;right:-16px;bottom:-40px;padding:12px 16px">
+          <div class="dp-numeral" style="font-size:44px;line-height:44px">11</div>
+          <div class="dp-micro">Months in the role</div>
+        </div>
+      </div>
+
+      <div class="dp-hist__panel" role="tabpanel" id="hist-p-dreamscape" aria-labelledby="hist-t-dreamscape" tabindex="0" hidden>
+        <article class="dp-window">
+          <div class="dp-window__bar"><span class="dp-window__title">DREAMSCAPE.TXT</span><span class="dp-window__meta">07/10</span></div>
+          <div class="dp-window__body">
+            <p class="dp-micro" style="margin:0 0 8px">Dec 2019 – Apr 2021 · Cebu City · Now part of Newfold Digital</p>
+            <h3 class="dp-h2">Operations Analyst</h3>
+            <ul class="dp-list">
+              <li>Ran workforce operations talks in new-hire orientation.</li>
+              <li>Handled contact centre reporting, monitoring and scheduling.</li>
+              <li>Forecast capacity for the sales team.</li>
+              <li>Worked customer care by email, chat and phone, and supported corporate partnership operations.</li>
+            </ul>
+          </div>
+        </article>
+        <div class="dp-glass dp-stat-float" style="position:absolute;right:-16px;bottom:-40px;padding:12px 16px">
+          <div class="dp-numeral" style="font-size:44px;line-height:44px">17</div>
+          <div class="dp-micro">Months in the role</div>
+        </div>
+      </div>
+
+      <div class="dp-hist__panel" role="tabpanel" id="hist-p-google" aria-labelledby="hist-t-google" tabindex="0" hidden>
+        <article class="dp-window">
+          <div class="dp-window__bar"><span class="dp-window__title">GOOGLE.TXT</span><span class="dp-window__meta">08/10</span></div>
+          <div class="dp-window__body">
+            <p class="dp-micro" style="margin:0 0 8px">Nov 2017 – Nov 2019 · Remote · Independent contractor</p>
+            <h3 class="dp-h2">EN Data Contributor, Curation Reviewer and Auditor</h3>
+            <ul class="dp-list">
+              <li>Contributed English-language data to a semantics-based knowledge base.</li>
+              <li>Reviewed other contributors' curation work.</li>
+              <li>Audited data curation for quality.</li>
+              <li>Worked on the Google TeraNeuro Project (GTNP) as an independent contractor.</li>
+            </ul>
+          </div>
+        </article>
+        <div class="dp-glass dp-stat-float" style="position:absolute;right:-16px;bottom:-40px;padding:12px 16px">
+          <div class="dp-numeral" style="font-size:44px;line-height:44px">2</div>
+          <div class="dp-micro">Years of data work</div>
+        </div>
+      </div>
+
+      <div class="dp-hist__panel" role="tabpanel" id="hist-p-eperformax" aria-labelledby="hist-t-eperformax" tabindex="0" hidden>
+        <article class="dp-window">
+          <div class="dp-window__bar"><span class="dp-window__title">EPERFORMAX.TXT</span><span class="dp-window__meta">09/10</span></div>
+          <div class="dp-window__body">
+            <p class="dp-micro" style="margin:0 0 8px">Aug 2013 – Dec 2013 · Cebu City</p>
+            <h3 class="dp-h2">Customer Care Professional</h3>
+            <ul class="dp-list">
+              <li>Answered customer calls in a Cebu contact centre.</li>
+            </ul>
+          </div>
+        </article>
+        <div class="dp-glass dp-stat-float" style="position:absolute;right:-16px;bottom:-40px;padding:12px 16px">
+          <div class="dp-numeral" style="font-size:44px;line-height:44px">5</div>
+          <div class="dp-micro">Months in the role</div>
+        </div>
+      </div>
+
+      <div class="dp-hist__panel" role="tabpanel" id="hist-p-egs" aria-labelledby="hist-t-egs" tabindex="0" hidden>
+        <article class="dp-window">
+          <div class="dp-window__bar"><span class="dp-window__title">EGS.TXT</span><span class="dp-window__meta">10/10</span></div>
+          <div class="dp-window__body">
+            <p class="dp-micro" style="margin:0 0 8px">Jun 2012 – Aug 2013 · Palo, Leyte</p>
+            <h3 class="dp-h2">Provider Services Associate</h3>
+            <ul class="dp-list">
+              <li>My first support job: provider services in a call centre, for Expert Global Solutions, now Alorica.</li>
+            </ul>
+          </div>
+        </article>
+        <div class="dp-glass dp-stat-float" style="position:absolute;right:-16px;bottom:-40px;padding:12px 16px">
+          <div class="dp-numeral" style="font-size:44px;line-height:44px">2012</div>
+          <div class="dp-micro">Where it started</div>
+        </div>
+      </div>
+
     </div>
   </div>
   <p class="dp-eof" aria-hidden="true">EOF · HISTORY.LOG · 04/07</p>
@@ -718,4 +919,22 @@ const nav=cur.dataset.nav;links.forEach(a=>{const on=a.hash==='#'+nav;if(on){if(
 if(meter)meter.textContent='§ '+cur.dataset.section+'/07 · '+String(Math.round(p*100)).padStart(3,'0')+'%';}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const a=links.find(l=>l.dataset.key===e.key.toLowerCase());if(a){e.preventDefault();a.click()}});})();
+</script>
+<script>
+(()=>{const list=document.querySelector('.dp-hist__list');if(!list)return;
+const tabs=[...list.querySelectorAll('[role="tab"]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+const wrap=document.querySelector('.dp-hist__panels'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+let sel=Math.max(0,tabs.findIndex(t=>t.getAttribute('aria-selected')==='true')),shown=sel;
+function show(i){if(i===shown)return;panels[shown].hidden=true;panels[shown].classList.remove('is-in');panels[i].hidden=false;panels[i].classList.remove('is-in');void panels[i].offsetWidth;panels[i].classList.add('is-in');shown=i}
+function select(i,focus){tabs.forEach((t,j)=>{const on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.classList.remove('is-preview')});sel=i;show(i);if(focus)tabs[i].focus()}
+tabs.forEach((t,i)=>{
+ t.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;tabs.forEach(x=>x.classList.remove('is-preview'));if(i!==sel)t.classList.add('is-preview');show(i)});
+ t.addEventListener('click',e=>{select(i,false);
+  if(e.pointerType!=='mouse'&&matchMedia('(max-width: 860px)').matches){const r=wrap.getBoundingClientRect();if(r.top>innerHeight-120||r.top<0)wrap.scrollIntoView({behavior:rm.matches?'auto':'smooth',block:'start'})}});
+});
+list.addEventListener('pointerleave',()=>{tabs.forEach(x=>x.classList.remove('is-preview'));show(sel)});
+list.addEventListener('keydown',e=>{const k=e.key;let i=null;
+ if(k==='ArrowDown'||k==='ArrowRight')i=(sel+1)%tabs.length;else if(k==='ArrowUp'||k==='ArrowLeft')i=(sel-1+tabs.length)%tabs.length;else if(k==='Home')i=0;else if(k==='End')i=tabs.length-1;
+ if(i!==null){e.preventDefault();e.stopPropagation();select(i,true)}});
+})();
 </script></body></html>
