@@ -1,11 +1,20 @@
 <!doctype html>
 <html lang="en" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dave Peñaranda</title>
-<meta name="description" content="Dave Peñaranda: researcher, writer and designer in Metro Manila. Work, history, skills and contact.">
-<meta property="og:title" content="Dave Peñaranda"><meta property="og:type" content="website"><meta property="og:image" content="https://vdpenaranda.github.io/assets/img/dave-portrait-newsprint.jpg">
+<title>Dave Peñaranda · Support, process and small tools</title>
+<meta name="description" content="Dave Peñaranda, Metro Manila. Fourteen years in customer support, operations and process work, from payouts and 1099 tax forms to small tools. Work, history and contact.">
+<link rel="canonical" href="https://vdpenaranda.github.io/">
+<meta property="og:title" content="Dave Peñaranda · Support, process and small tools"><meta property="og:type" content="profile"><meta property="og:url" content="https://vdpenaranda.github.io/"><meta property="og:description" content="Dave Peñaranda, Metro Manila. Fourteen years in customer support, operations and process work, from payouts and 1099 tax forms to small tools. Work, history and contact."><meta property="og:image" content="https://vdpenaranda.github.io/assets/img/og-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dave Peñaranda: support, process and small tools"><meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Dave Peñaranda", "alternateName": "Vincent Dave Peñaranda", "url": "https://vdpenaranda.github.io/", "image": "https://vdpenaranda.github.io/assets/img/dave-portrait-newsprint.jpg", "jobTitle": "Support, process and small tools", "address": {"@type": "PostalAddress", "addressLocality": "Metro Manila", "addressCountry": "PH"}, "sameAs": ["https://www.linkedin.com/in/davepenaranda", "https://github.com/vdpenaranda", "https://www.youtube.com/@buhaybeta"]}</script>
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%233a4a78%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27monospace%27 font-size=%2714%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EDP%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fonts.css">
+<script>/* Analytics setup. Paste your IDs between the quotes: ga4 is the Google Analytics measurement ID (starts with G-), gtm is the Tag Manager container ID (starts with GTM-). Leave one empty to skip it. Don't also add a Google Analytics tag inside Tag Manager, or visits count twice. */
+window.DP_ANALYTICS={endpoint:'',ga4:'G-4C30247HSD',gtm:'GTM-52V7RNS5'};
+(()=>{const c=window.DP_ANALYTICS,id=/^(G|GTM)-[A-Z0-9]+$/;window.dataLayer=window.dataLayer||[];
+const add=src=>{const s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s)};
+if(id.test(c.gtm)){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});add('https://www.googletagmanager.com/gtm.js?id='+c.gtm)}
+if(id.test(c.ga4)){window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',c.ga4);add('https://www.googletagmanager.com/gtag/js?id='+c.ga4)}})();</script>
 <script>(()=>{let t=null;try{t=localStorage.getItem("dp-theme")}catch(e){};if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="night";if(t)document.documentElement.dataset.theme=t})()</script>
 
 <style>:root,[data-theme='paper']{--surface:#f4f1e8;--surface-raised:#fbfaf6;--ink:#17171c;--ink-muted:#5b5850;--line:#17171c;--line-soft:#c9c3b4;--titlebar:#3a4a78;--on-titlebar:#ffffff;--accent:#3a4a78;--select:#c97f62;--on-select:#17171c;--key:#ffff55;--on-key:#17171c;--danger:#a30000;--focus:#3a4a78;--aura-1:#bcc6ea;--aura-2:#c9dccf;--aura-3:#eedcab;--dot:#17171c26;--glass:#fbfaf6cc;--shadow-window:6px 6px 0 0 #17171c, 0 32px 64px -24px rgba(23, 23, 28, 0.28);--shadow-press:3px 3px 0 0 #17171c;--shadow-float:0 1px 0 0 rgba(255, 255, 255, 0.7) inset, 0 18px 40px -18px rgba(23, 23, 28, 0.3);}
@@ -338,15 +347,27 @@ html { scroll-behavior: smooth; }
 .dp-window { transition: transform 120ms steps(3), box-shadow 120ms steps(3); }
 .dp-window:hover, .dp-window:focus-within { transform: translate(-4px, -4px); box-shadow: var(--shadow-lift); }
 @media (prefers-reduced-motion: reduce) { .dp-window { transition: none; } }
-.dp-btn--primary::after { content: ""; display: inline-block; width: .55em; height: 1.1em; vertical-align: -.2em; background: currentColor; animation: dp-blink 1.06s steps(1) infinite; }
-.dp-btn--quiet::before, .dp-btn--quiet::after { display: inline-block; animation: dp-brk-l 2.4s steps(1) infinite; }
-.dp-btn--quiet::after { animation-name: dp-brk-r; }
-@keyframes dp-brk-l { 0%, 64%, 100% { transform: none; color: var(--ink-muted); } 68%, 88% { transform: translateX(-4px); color: var(--select); } }
-@keyframes dp-brk-r { 0%, 64%, 100% { transform: none; color: var(--ink-muted); } 68%, 88% { transform: translateX(4px); color: var(--select); } }
-.dp-btn--quiet:hover::before, .dp-btn--quiet:hover::after { color: inherit; }
-@media (prefers-reduced-motion: reduce) { .dp-btn--primary::after, .dp-btn--quiet::before, .dp-btn--quiet::after { animation: none; } .dp-btn--quiet::before, .dp-btn--quiet::after { color: var(--accent); } }
+:root,[data-theme='paper']{--shadow-press-lift:6px 6px 0 0 #17171c;}
+[data-theme='night']{--shadow-press-lift:6px 6px 0 0 #000000;}
+.dp-btn { transition: transform 120ms steps(3), box-shadow 120ms steps(3), background-color 60ms steps(1); }
+.dp-btn:hover, .dp-btn:focus-visible { transform: translate(-3px, -3px); box-shadow: var(--shadow-press-lift); }
+.dp-btn:hover:active, .dp-btn:active { transform: translate(3px, 3px); box-shadow: none; }
+.dp-hist__list .dp-hist__row, .dp-links a { position: relative; transition: transform 120ms steps(3), box-shadow 120ms steps(3), background-color 60ms steps(1); }
+.dp-hist__list .dp-hist__row:hover, .dp-links a:hover, .dp-links a:focus-visible { transform: translate(-3px, -3px); box-shadow: var(--shadow-press-lift); z-index: 2; }
+.dp-hist__list .dp-hist__row:active, .dp-links a:active { transform: translate(1px, 1px); box-shadow: none; }
+.dp-menu--site { transition: transform 120ms steps(3), box-shadow 120ms steps(3); }
+.dp-menu--site:hover, .dp-menu--site:focus-within { transform: translate(-4px, -4px); box-shadow: var(--shadow-lift); }
+@media (hover: none) { .dp-hist__list .dp-hist__row:hover, .dp-menu--site:hover { transform: none; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .dp-btn, .dp-hist__list .dp-hist__row, .dp-links a, .dp-menu--site { transition: none; } }
+.dp-docs > .dp-doc { position: relative; z-index: 0; transition: transform 120ms steps(3), box-shadow 120ms steps(3); }
+.dp-docs > .dp-doc:hover, .dp-docs > .dp-doc:focus-within { transform: translate(-4px, -4px); box-shadow: var(--shadow-lift); z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .dp-docs > .dp-doc { transition: none; } }
+.dp-menu--site { width: min(calc(var(--page-max) - 2px), calc(100% - 2 * var(--space-4) - 2px)); max-width: none; }
+@media (max-width: 860px) { .dp-menu--site { width: calc(100% - 2 * var(--space-3) - 2px); } }
+.dp-canvas--page { background: var(--surface); }
+.dp-page-dots { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle, var(--dot) 1px, transparent 1.5px) 0 0 / var(--dot-pitch) var(--dot-pitch); }
 </style></head><body>
-<main id="page" class="dp-canvas dp-canvas--page"><div class="dp-page-ruler" aria-hidden="true"></div><div class="dp-canvas" id="top" data-section="00" style="min-height:800px">
+<main id="page" class="dp-canvas dp-canvas--page"><div class="dp-page-dots" aria-hidden="true"></div><div class="dp-page-ruler" aria-hidden="true"></div><div class="dp-canvas" id="top" data-section="00" style="min-height:800px">
 <nav class="dp-menu dp-menu--float dp-menu--site" aria-label="Main">
   <a class="dp-menu__brand" href="#top">DP.SYS</a>
   <a class="dp-menu__item" href="#about" data-key="a"><u>A</u>bout</a>
@@ -370,7 +391,7 @@ html { scroll-behavior: smooth; }
     <section class="dp-window" style="right:96px;top:48px;width:300px" aria-label="Portrait">
       <div class="dp-window__bar"><span class="dp-window__title">PORTRAIT.JPG</span></div>
       <div style="position:relative;line-height:0">
-        <img src="assets/img/img-bb0fb6c521.jpg" alt="Portrait of Dave Peñaranda" width="296" height="370" style="display:block;width:100%;height:auto">
+        <img src="assets/img/img-bb0fb6c521.jpg" alt="Portrait of Dave Peñaranda" width="296" height="370" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto">
         <span class="dp-micro dp-fig" style="position:absolute;left:10px;bottom:8px;color:#ece7d8;background:#263258;padding:2px 6px">Fig. 01 · Dave, Manila</span>
       </div>
     </section>
@@ -883,9 +904,9 @@ html { scroll-behavior: smooth; }
   <div class="dp-eyebar" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
     <span class="dp-micro dp-slash">07 — Contact</span><span class="dp-micro">Metro Manila · UTC+8</span>
   </div>
-  <div class="dp-section__head"><h2 class="dp-section__title" id="contact-title">Let's talk payments, tax forms or process.</h2></div>
+  <div class="dp-section__head"><h2 class="dp-section__title" id="contact-title">Let's work on something.</h2></div>
   <div class="dp-grid">
-    <p class="dp-hero__lead" style="margin:0">Happy to connect with anyone working on payments, tax reporting, support, or process stuff.</p>
+    <p class="dp-hero__lead" style="margin:0">Have a role, a project or a question in mind? I'd be glad to hear about it. Email is the quickest way to reach me.</p>
     <section class="dp-window" aria-label="Links">
       <div class="dp-window__bar"><span class="dp-window__title">LINKS.TXT</span></div>
       <div class="dp-window__body" style="padding:8px 0"><ul class="dp-links">
@@ -936,5 +957,95 @@ list.addEventListener('pointerleave',()=>{tabs.forEach(x=>x.classList.remove('is
 list.addEventListener('keydown',e=>{const k=e.key;let i=null;
  if(k==='ArrowDown'||k==='ArrowRight')i=(sel+1)%tabs.length;else if(k==='ArrowUp'||k==='ArrowLeft')i=(sel-1+tabs.length)%tabs.length;else if(k==='Home')i=0;else if(k==='End')i=tabs.length-1;
  if(i!==null){e.preventDefault();e.stopPropagation();select(i,true)}});
+})();
+</script>
+<script>
+/* DP.SYS visit tracker. Collects visit time, date, time zone, time on page,
+   sections viewed (with seconds in view) and what was clicked or tapped.
+   Nothing leaves the browser until a Google Analytics or Tag Manager ID is
+   set in the analytics setup at the top of the page (or DP_ANALYTICS.endpoint).
+   In Google Analytics, events show as visit_details, section_view,
+   element_click, theme_change and page_exit; in Tag Manager as dp_ + the name. Add ?track=debug to the
+   address to see every event in the browser console.
+   Location (country/city) comes from the analytics service you connect,
+   which reads it from the visitor's connection; this script only sends the
+   visitor's time zone. Skips visitors who ask not to be tracked (DNT/GPC). */
+window.DP_ANALYTICS = Object.assign({ endpoint: '', minSectionMs: 1000 }, window.DP_ANALYTICS || {});
+(() => {
+  const cfg = window.DP_ANALYTICS, nav = navigator;
+  const debug = /[?&]track=debug\b/.test(location.search);
+  if (!debug && (nav.doNotTrack === '1' || window.doNotTrack === '1' || nav.globalPrivacyControl === true)) return;
+  let sid; try { sid = sessionStorage.getItem('dp-sid'); if (!sid) { sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); sessionStorage.setItem('dp-sid', sid); } } catch (_) { sid = 'nosession'; }
+  const t0 = performance.now(), start = new Date(), queue = [];
+  let visibleMs = 0, visSince = document.visibilityState === 'visible' ? t0 : null, maxScroll = 0, ended = false;
+  const clip = (s, n = 60) => (s || '').replace(/\s+/g, ' ').trim().slice(0, n);
+  function emit(name, props) {
+    const ev = Object.assign({ event: name, sid, ts: new Date().toISOString(), page: location.pathname }, props);
+    if (debug) console.log('[dp-track]', ev);
+    const gaName = { page_view: 'visit_details', click: 'element_click' }[name] || name;
+    if (window.gtag) window.gtag('event', gaName, props);
+    if (cfg.gtm && window.dataLayer) window.dataLayer.push(Object.assign({ event: 'dp_' + name }, props));
+    if (window.plausible) window.plausible(name, { props });
+    if (cfg.endpoint) { queue.push(ev); if (queue.length >= 10) flush(); }
+  }
+  function flush() {
+    if (!cfg.endpoint || !queue.length) return;
+    const body = JSON.stringify(queue.splice(0));
+    if (!(nav.sendBeacon && nav.sendBeacon(cfg.endpoint, new Blob([body], { type: 'application/json' }))))
+      fetch(cfg.endpoint, { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(() => {});
+  }
+  const q = new URLSearchParams(location.search), utm = {};
+  ['utm_source', 'utm_medium', 'utm_campaign'].forEach(k => { if (q.get(k)) utm[k] = clip(q.get(k), 40); });
+  let ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (_) {}
+  emit('page_view', Object.assign({
+    local_date: start.toLocaleDateString('en-CA'), local_time: start.toTimeString().slice(0, 8),
+    tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '', lang: nav.language || '',
+    referrer: ref, device: matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse',
+    viewport: innerWidth + 'x' + innerHeight, theme: document.documentElement.dataset.theme || ''
+  }, utm));
+  // Sections: time each one spends at least 40% on screen.
+  const secs = [...document.querySelectorAll('#page [data-section][id]')], seen = {}, inView = new Map(), onScreen = new Set();
+  function closeSection(el, now) {
+    const s = inView.get(el); if (s == null) return; inView.delete(el);
+    const ms = Math.round(now - s); if (ms < cfg.minSectionMs) return;
+    const first = !seen[el.id]; seen[el.id] = (seen[el.id] || 0) + ms;
+    emit('section_view', { section: el.id, seconds: Math.round(ms / 1000), first_view: first });
+  }
+  if ('IntersectionObserver' in window && secs.length) {
+    const io = new IntersectionObserver(es => { const now = performance.now(); es.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.4) onScreen.add(e.target); else onScreen.delete(e.target);
+      if (onScreen.has(e.target) && document.visibilityState === 'visible') { if (!inView.has(e.target)) inView.set(e.target, now); }
+      else closeSection(e.target, now);
+    }); }, { threshold: [0, 0.4] });
+    secs.forEach(s => io.observe(s));
+  }
+  addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - innerHeight; if (h > 0) maxScroll = Math.max(maxScroll, Math.round(scrollY / h * 100)); }, { passive: true });
+  // Clicks and taps on links, buttons, tabs and job rows.
+  document.addEventListener('click', e => {
+    const el = e.target.closest('a,button,[role="tab"],summary,[data-track]'); if (!el) return;
+    const sec = el.closest('[data-section][id]');
+    let target = '', kind = el.tagName.toLowerCase();
+    if (el.href) { const u = new URL(el.href, location.href);
+      if (u.protocol === 'mailto:') { kind = 'email'; }
+      else if (u.origin === location.origin && u.hash) { kind = 'jump'; target = u.hash; }
+      else { kind = 'outbound'; target = u.hostname; } }
+    emit('click', { label: kind === 'email' ? 'Email' : clip(el.dataset.track || el.getAttribute('aria-label') || el.textContent), kind, target,
+      section: sec ? sec.id : '', input: e.pointerType || (e.detail === 0 ? 'keyboard' : 'mouse') });
+  }, { capture: true });
+  // Theme switch with the T key.
+  addEventListener('keydown', e => { if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))
+    setTimeout(() => emit('theme_change', { theme: document.documentElement.dataset.theme || '' }), 0); });
+  function end() {
+    if (ended) return; ended = true; const now = performance.now();
+    if (visSince != null) { visibleMs += now - visSince; visSince = null; }
+    [...inView.keys()].forEach(el => closeSection(el, now));
+    emit('page_exit', { seconds_on_page: Math.round((now - t0) / 1000), seconds_visible: Math.round(visibleMs / 1000),
+      max_scroll_pct: maxScroll, sections_seen: Object.keys(seen).join(',') });
+    flush();
+  }
+  document.addEventListener('visibilitychange', () => { const now = performance.now();
+    if (document.visibilityState === 'hidden') { if (visSince != null) { visibleMs += now - visSince; visSince = null; } [...inView.keys()].forEach(el => closeSection(el, now)); flush(); }
+    else { visSince = now; onScreen.forEach(el => { if (!inView.has(el)) inView.set(el, now); }); } });
+  addEventListener('pagehide', end);
 })();
 </script></body></html>
