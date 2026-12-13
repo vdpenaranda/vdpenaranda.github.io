@@ -1,0 +1,19 @@
+/* Cookie consent window (assets/consent.js) and footer legal links. */
+.dp-consent { position: fixed; left: 24px; bottom: 24px; z-index: 200; width: 360px; max-width: calc(100vw - 48px); }
+.dp-consent[hidden] { display: none; }
+.dp-consent .dp-window__body { padding: var(--space-3); }
+.dp-consent__text { margin: 0; font-size: 14px; line-height: 22px; }
+.dp-consent__state { margin: var(--space-2) 0 0; }
+.dp-consent__state:empty { display: none; }
+.dp-consent__actions { display: flex; gap: var(--space-3); margin-top: var(--space-3); flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .dp-consent { left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none; }
+  .dp-consent__actions .dp-btn { flex: 1; justify-content: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dp-consent:not([hidden]) { animation: dp-consent-in .24s steps(4, end); }
+  @keyframes dp-consent-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+.dp-linkbtn { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.dp-footer__legal a { color: var(--accent); }
+.dp-linkbtn:hover, .dp-footer__legal a:hover { background: var(--select); color: var(--on-select); }

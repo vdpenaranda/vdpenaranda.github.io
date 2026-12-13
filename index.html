@@ -10,12 +10,17 @@
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%233a4a78%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27monospace%27 font-size=%2714%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EDP%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/consent.css">
 <script>/* Analytics setup. Paste your IDs between the quotes: ga4 is the Google Analytics measurement ID (starts with G-), gtm is the Tag Manager container ID (starts with GTM-). Leave one empty to skip it. Don't also add a Google Analytics tag inside Tag Manager, or visits count twice. */
 window.DP_ANALYTICS={endpoint:'',ga4:'G-4C30247HSD',gtm:'GTM-52V7RNS5'};
 (()=>{const c=window.DP_ANALYTICS,id=/^(G|GTM)-[A-Z0-9]+$/;window.dataLayer=window.dataLayer||[];
+/* Consent Mode v2: everything starts denied. assets/consent.js shows the Accept / Decline banner and saves the choice as dp-consent. */
+window.gtag=window.gtag||function(){dataLayer.push(arguments)};let ok=false;try{ok=localStorage.getItem('dp-consent')==='granted'}catch(e){}
+gtag('consent','default',{analytics_storage:ok?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
 const add=src=>{const s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s)};
 if(id.test(c.gtm)){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});add('https://www.googletagmanager.com/gtm.js?id='+c.gtm)}
-if(id.test(c.ga4)){window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',c.ga4);add('https://www.googletagmanager.com/gtag/js?id='+c.ga4)}})();</script>
+if(id.test(c.ga4)){gtag('js',new Date());gtag('config',c.ga4);add('https://www.googletagmanager.com/gtag/js?id='+c.ga4)}})();</script>
 <script>(()=>{let t=null;try{t=localStorage.getItem("dp-theme")}catch(e){};if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="night";if(t)document.documentElement.dataset.theme=t})()</script>
 
 <style>:root,[data-theme='paper']{--surface:#f4f1e8;--surface-raised:#fbfaf6;--ink:#17171c;--ink-muted:#5b5850;--line:#17171c;--line-soft:#c9c3b4;--titlebar:#3a4a78;--on-titlebar:#ffffff;--accent:#3a4a78;--select:#c97f62;--on-select:#17171c;--key:#ffff55;--on-key:#17171c;--danger:#a30000;--focus:#3a4a78;--aura-1:#bcc6ea;--aura-2:#c9dccf;--aura-3:#eedcab;--dot:#17171c26;--glass:#fbfaf6cc;--shadow-window:6px 6px 0 0 #17171c, 0 32px 64px -24px rgba(23, 23, 28, 0.28);--shadow-press:3px 3px 0 0 #17171c;--shadow-float:0 1px 0 0 rgba(255, 255, 255, 0.7) inset, 0 18px 40px -18px rgba(23, 23, 28, 0.3);}
@@ -933,6 +938,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 <footer class="dp-footer">
   <span class="dp-micro">© 2026 Dave Peñaranda · DP.SYS v2.0</span>
   <span class="dp-micro">Built in Metro Manila · UTC+8</span>
+  <span class="dp-micro dp-footer__legal"><a href="privacy.html">Privacy</a> · <button type="button" class="dp-linkbtn" data-consent-open>Cookie settings</button></span>
   <span class="dp-footer__code" aria-hidden="true"><span class="dp-barcode"></span><span class="dp-micro">DP-2026-1207 · EOF</span></span>
 </footer>
 <div class="dp-keys"><span class="dp-key"><kbd class="dp-kbd">A</kbd>About</span><span class="dp-key"><kbd class="dp-kbd">N</kbd>Now</span><span class="dp-key"><kbd class="dp-kbd">W</kbd>Work</span><span class="dp-key"><kbd class="dp-kbd">H</kbd>History</span><span class="dp-key"><kbd class="dp-kbd">S</kbd>Skills</span><span class="dp-key"><kbd class="dp-kbd">C</kbd>Contact</span><span class="dp-key"><kbd class="dp-kbd">T</kbd>Theme</span></div>
@@ -1059,5 +1065,6 @@ window.DP_ANALYTICS = Object.assign({ endpoint: '', minSectionMs: 1000 }, window
     else { visSince = now; onScreen.forEach(el => { if (!inView.has(el)) inView.set(el, now); }); } });
   addEventListener('pagehide', end);
 })();
-</script></body></html>
+</script>
+<script src="assets/consent.js" defer></script></body></html>
 
