@@ -62,12 +62,12 @@ ORDER = ['aquino','acayetano','pcayetano','ejercito','escudero','go','hontiveros
 e = html.escape
 
 SECS = [('case','The case','CASE.TXT'),('threshold','The threshold','THRESHOLD.TXT'),('politics','The politics','POLITICS.TXT'),
-        ('imee','The Imee question','TROJAN.LOG'),('simulator','Vote simulator','VOTE-SIM.EXE'),('senators','Senator by senator','SENATORS.DIR'),('verdict','My call','VERDICT.TXT')]
+        ('imee','The Imee question','TROJAN.LOG'),('simulator','Vote simulator','VOTE-SIM.EXE'),('senators','Senator by senator','SENATORS.DIR'),('verdict','My call','VERDICT.TXT'),('why','Why it matters','WHY.TXT')]
 def sec(i, title_html):
     sid, short, fname = SECS[i-1]
     n = f'{i:02d}'
     return (f'<div class="imo-sec" id="{sid}">'
-            f'<span class="dp-micro dp-folio dp-deco" aria-hidden="true">IMO-001 — {n}/07 — {fname}</span>'
+            f'<span class="dp-micro dp-folio dp-deco" aria-hidden="true">IMO-001 — {n}/{len(SECS):02d} — {fname}</span>'
             f'<h2 class="imo-h2"><span>{n}</span>{title_html}</h2></div>')
 def corners():
     return ''
@@ -292,7 +292,7 @@ entry = head(TITLE, DESC, CANON, 'article', f'<meta property="article:published_
 
 <nav class="imo-index" aria-label="On this page"><span class="dp-micro imo-index__h">INDEX</span><ol>
   <li><a href="#case">The case</a></li><li><a href="#threshold">Threshold</a></li><li><a href="#politics">Politics</a></li><li><a href="#imee">The Imee question</a></li>
-  <li><a href="#simulator">Simulator</a></li><li><a href="#senators">Senators</a></li><li><a href="#verdict">My call</a></li></ol><a class="dp-micro imo-index__src" href="#sources">Sources →</a></nav>
+  <li><a href="#simulator">Simulator</a></li><li><a href="#senators">Senators</a></li><li><a href="#verdict">My call</a></li><li><a href="#why">Why it matters</a></li></ol><a class="dp-micro imo-index__src" href="#sources">Sources →</a></nav>
 
 <article class="imo-prose">
 <p class="imo-note"><b class="dp-mono" style="font-weight:600">Read this first.</b> No senator-judge has said how they will vote. Every projection below is my own reading of public records, statements and politics. I wrote this on December 16, 2026, before the verdict. If you are reading after December 17, the result is already known, and this page stays as written so you can see how my reasoning held up.</p>
@@ -509,6 +509,10 @@ entry = head(TITLE, DESC, CANON, 'article', f'<meta property="article:published_
 </ol>
 <p><b>What I'll be watching on the 17th.</b> The roll call is alphabetical, so Escudero votes early. If he breaks, conviction needs every other majority vote, and the real tells come late: the V-to-Z stretch (Villanueva, Mark Villar, Zubiri) and then Gatchalian, who votes last.{c("Gatchalian last","last senators' votes")}</p>
 
+{sec(8,'Why this matters beyond the 20 votes')}
+<p>Tomorrow, 20 senators decide whether the second-highest official in the land has to answer for wealth the prosecution says she can't explain: ₱817.87 million, by its forensic accountant's count.{c("refutes ₱817.87M","Week 17")} The vote will feel like it belongs to them. It doesn't. Public office is a public trust, and impeachment is the one tool the Constitution gives us to make the powerful explain themselves while they still hold office. If it only works when the numbers suit whoever controls the Senate, it isn't accountability; it's politics with a gavel. That holds whether you believe the Vice President is guilty or that she's being targeted. Either way, the verdict tells us whether our institutions can weigh evidence on its merits, or whether every question of public trust will be settled by alliances drawn up for 2028.</p>
+<p>That's why talking about it matters: at the dinner table, on social media, in the comment sections we usually scroll past. Senators are politicians, and politicians count. In one December poll, 61% of respondents said the Vice President's answers were unclear.{c("Tangere")} When people can't get a clear story, a vote can turn on loyalty instead of evidence. When they read the reports, follow the money, and ask their senators how they'll vote and why, a roll call becomes something a senator has to defend later. Whatever happens on December 17, the habit of paying attention is the part we keep. Every official who comes after will be watching to see whether we did.</p>
+
 <div class="imo-endnote"><p class="dp-micro" style="margin:0 0 8px">IMO · Disclosure</p><p style="margin:0">This is opinion and analysis, not reporting. I have no inside source and no stake in either side. Facts are drawn from the published reports below, and each one carries a numbered link to its source. The one exception is the Reddit post behind §04, which is linked but flagged as unverified; where reports conflicted, I've said so or gone with the majority of sources. Projections are judgment calls and can be wrong.</p></div>
 
 <details class="dp-toc imo-sources" id="sources" style="margin-top:40px;scroll-margin-top:80px"><summary>Sources ({len(SOURCES)})</summary><ol>
@@ -595,7 +599,7 @@ document.querySelectorAll('.imo-bar[data-tip]').forEach(b=>b.tabIndex=0);}})();
 /* TOC highlight */
 (()=>{{const links=[...document.querySelectorAll('.imo-index a[href^="#"]:not(.imo-index__src)')],secs=links.map(a=>document.querySelector(a.hash)),meter=document.querySelector('[data-meter]');
 function upd(){{let i=-1;secs.forEach((s,j)=>{{if(s&&s.getBoundingClientRect().top<160)i=j}});links.forEach((a,j)=>a.toggleAttribute('aria-current',j===i));
-const h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;if(meter)meter.textContent='§ '+String(Math.max(0,i+1)).padStart(2,'0')+'/07 · '+String(Math.round(p*100)).padStart(3,'0')+'%'}}
+const h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;if(meter)meter.textContent='§ '+String(Math.max(0,i+1)).padStart(2,'0')+'/'+String(links.length).padStart(2,'0')+' · '+String(Math.round(p*100)).padStart(3,'0')+'%'}}
 addEventListener('scroll',upd,{{passive:true}});upd()}})();
 /* citations open the source list and flash the cited entry */
 document.addEventListener('click',ev=>{{const a=ev.target.closest('a[href^="#src-"],a[href="#sources"]');if(!a)return;const d=document.getElementById('sources');if(d)d.open=true;const t=document.querySelector(a.getAttribute('href'));if(!t)return;ev.preventDefault();history.pushState(null,'',a.getAttribute('href'));t.scrollIntoView({{block:t.tagName==='LI'?'center':'start'}});if(t.tagName==='LI'){{t.classList.remove('imo-flash');void t.offsetWidth;t.classList.add('imo-flash')}}}});
