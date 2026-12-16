@@ -422,8 +422,8 @@ b.dataset.tip='<b>'+s.n+'</b>'+s.al+'<br><br>'+s.f+'<br><br><i>My projection: '+
 b.addEventListener('click',()=>{stop();state[s.id]=NEXT[state[s.id]];setPreset(null);render()});
 fig.querySelector('[data-bloc="'+s.b+'"]').appendChild(b);tiles[s.id]=b});
 for(let i=0;i<20;i++)tally.appendChild(document.createElement('i'));
-const t1=document.createElement('span');t1.className='imo-tick';t1.style.left='calc(70% - 1px)';t1.innerHTML='<span>14 to convict →</span>';
-const t2=document.createElement('span');t2.className='imo-tick imo-tick--r';t2.style.left='calc(65% + 1px)';t2.innerHTML='<span>← 7 to acquit</span>';
+const t1=document.createElement('span');t1.className='imo-tick';t1.style.left='calc(70% - 1px)';t1.innerHTML='<span>← 14 to convict</span>';
+const t2=document.createElement('span');t2.className='imo-tick imo-tick--r';t2.style.left='calc(65% + 1px)';t2.innerHTML='<span>7 to acquit →</span>';
 tally.append(t1,t2);
 const PRE={mine:()=>S.forEach(s=>state[s.id]=s.v),
  hold:()=>S.forEach(s=>state[s.id]=s.b==='maj'?'c':'a'),

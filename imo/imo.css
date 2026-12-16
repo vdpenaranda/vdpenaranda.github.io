@@ -482,13 +482,15 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .imo-tile.is-calling { outline: 3px solid var(--key); outline-offset: 2px; z-index: 3; }
 .imo-tile.is-pending { opacity: .35; }
 .imo-tally { margin-top: var(--space-4); }
-.imo-tally__bar { position: relative; display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; height: 28px; margin: 28px 0 22px; }
+.imo-tally__bar { position: relative; display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; height: 28px; margin: 28px 0 34px; }
 .imo-tally__bar > i { background: var(--v-sw); opacity: .5; }
 .imo-tally__bar > i.c { background: var(--v-lc); opacity: 1; } .imo-tally__bar > i.a { background: var(--v-la); opacity: 1; }
 .imo-tally__bar > i.x { background: transparent; border: 1px dashed var(--ink-muted); opacity: 1; }
 .imo-tick { position: absolute; top: -26px; bottom: -6px; width: 0; border-left: 2px solid var(--ink); }
-.imo-tick span { position: absolute; top: 0; left: 4px; font-family: var(--font-mono); font-size: 11px; line-height: 14px; white-space: nowrap; color: var(--ink); }
-.imo-tick--r span { left: auto; right: 4px; }
+.imo-tick span { position: absolute; top: 0; right: 4px; font-family: var(--font-mono); font-size: 11px; line-height: 14px; white-space: nowrap; color: var(--ink); }
+/* convict fills from the left: label sits left of its line, above the bar; acquit fills from the right: label sits right of its line, below the bar */
+.imo-tick--r { top: -6px; bottom: -26px; }
+.imo-tick--r span { top: auto; bottom: 0; right: auto; left: 4px; }
 .imo-verdict { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; font-family: var(--font-mono); }
 .imo-verdict__score { font-family: var(--font-dot); font-weight: 800; font-size: 40px; line-height: 44px; }
 .imo-verdict__call { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; padding: 4px 10px; border: var(--border-2) solid var(--line); }
