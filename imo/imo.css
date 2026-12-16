@@ -699,3 +699,41 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .imo-sources li.imo-flash { animation: imo-flash 1.6s steps(4) 1; }
 @keyframes imo-flash { 0%, 60% { background: var(--key); } 100% { background: transparent; } }
 @media (prefers-reduced-motion: reduce) { .imo-sources li.imo-flash { animation: none; background: var(--key); } }
+
+/* v9: index title — "[in my opinion]" + cursor never split; drops under "IMO" as one unit on phones */
+.imo-title--idx { font-size: 72px; line-height: 76px; max-width: none; }
+.imo-title__tag { display: inline-flex; align-items: center; gap: 10px; margin-left: 16px; vertical-align: middle; white-space: nowrap; font-size: 28px; line-height: 32px; }
+.imo-title__tag .dp-cursor { height: 32px; width: 16px; margin: 0; }
+@media (max-width: 860px) {
+  .imo-title--idx { font-size: 56px; line-height: 60px; }
+  .imo-title__tag { display: flex; margin: var(--space-2) 0 0; font-size: 24px; line-height: 30px; }
+  .imo-title__tag .dp-cursor { height: 28px; width: 14px; }
+}
+
+/* v10: mobile fixes
+   - touch screens: no hover/focus "lift" (a tap left windows, tiles and cards nudged up-left)
+   - window title bars never wrap out of the bar: one line, long titles truncate, meta stays whole
+   - less dead space between the nav and the first heading on phones */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (hover: none) {
+  .imo .dp-window:hover, .imo .dp-window:focus-within { transform: none; box-shadow: var(--shadow-window); }
+  .imo .imo-tile:hover, .imo .imo-entry a:hover, .imo .dp-btn:hover, .imo .dp-menu--site:hover, .imo .dp-menu--site:focus-within { transform: none; box-shadow: none; }
+  .imo .dp-btn:hover { box-shadow: var(--shadow-press); }
+}
+.imo .dp-window__bar { min-width: 0; white-space: nowrap; }
+.imo .dp-window__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.imo .dp-window__meta { flex: none; white-space: nowrap; }
+@media (max-width: 860px) {
+  .imo .dp-window__bar { letter-spacing: .04em; gap: 6px; }
+  .imo-wrap, .imo #page > .imo-wrap { padding-top: 40px; }
+  .imo-kicker { row-gap: 6px; }
+}
+@media (max-width: 400px) {
+  .imo .dp-window__bar { font-size: 11px; letter-spacing: .02em; }
+}
+@media (max-width: 480px) { .imo-meta-n { display: none; } }
+@media (max-width: 860px) {
+  /* the nav holder only needs to clear the fixed nav (8px + 38px) */
+  .imo #page > .dp-canvas { padding: 0 !important; height: 48px; min-height: 0; }
+  .imo-wrap, .imo #page > .imo-wrap { padding-top: 24px; }
+}
