@@ -681,3 +681,21 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .imo-sec .imo-h2::after { display: none; }
 .imo-sec .imo-h2 span { font-family: var(--font-dot); font-size: 64px; line-height: 56px; font-weight: 800; color: var(--ink); }
 @media (max-width: 860px) { .imo-sec { margin-top: 80px; } .imo-sec .imo-h2 span { font-size: 44px; line-height: 40px; } }
+
+/* v7: the page always fills the window, so the scratch-pad ruling runs to the bottom edge
+   and the footer sits at the bottom on short pages; footer aligns with the column */
+.imo #page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.imo #page > .imo-wrap { flex: 1 0 auto; width: min(var(--page-max), calc(100% - 2 * var(--space-4))); margin-left: auto; margin-right: auto; }
+.imo #page > .dp-footer { flex: none; box-sizing: border-box; width: min(var(--page-max), calc(100% - 2 * var(--space-4))); max-width: none; margin: var(--space-6) auto 0; padding: var(--space-3) 0 var(--space-4); }
+@media (max-width: 860px) {
+  .imo #page > .imo-wrap, .imo #page > .dp-footer { width: calc(100% - 2 * var(--space-3)); }
+}
+
+/* v8: numbered inline citations that link into the source list */
+.imo-cite { font-family: var(--font-mono); font-size: 11px; line-height: 0; letter-spacing: 0; color: var(--ink-muted); margin-left: 2px; white-space: nowrap; }
+.imo-cite a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+.imo-cite a:hover, .imo-cite a:focus-visible { background: var(--key); color: var(--on-key); }
+.imo-sources li { scroll-margin-top: 96px; }
+.imo-sources li.imo-flash { animation: imo-flash 1.6s steps(4) 1; }
+@keyframes imo-flash { 0%, 60% { background: var(--key); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .imo-sources li.imo-flash { animation: none; background: var(--key); } }

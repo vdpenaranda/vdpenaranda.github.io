@@ -381,6 +381,11 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 :root,[data-theme='paper']{--dot-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='1.25' fill='%2317171c' fill-opacity='.15'/%3E%3C/svg%3E");}
 [data-theme='night']{--dot-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='1.25' fill='%23ebe8de' fill-opacity='.12'/%3E%3C/svg%3E");}
 .dp-page-dots { position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: var(--dot-img); background-repeat: repeat; background-size: var(--dot-pitch) var(--dot-pitch); background-position: -12px -12px; }
+.dp-menu__imo { display: inline-flex; align-items: center; padding: var(--space-2) var(--space-3); border-left: var(--border-1) solid var(--line); border-right: var(--border-1) solid var(--line); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.dp-menu__imo span { background: var(--key); color: var(--on-key); padding: 0 4px; font-weight: 600; }
+.dp-menu__imo:hover, .dp-menu__imo:focus-visible { background: var(--select); color: var(--on-select); }
+.dp-menu__imo i { font-style: normal; }
+@media (max-width: 860px) { .dp-menu__imo { border-right: none; padding: var(--space-2) 6px; } .dp-menu__imo i { display: none; } .dp-menu--site .dp-menu__item { padding: var(--space-2) 5px; } }
 </style></head><body>
 <main id="page" class="dp-canvas dp-canvas--page"><div class="dp-page-dots" aria-hidden="true"></div><div class="dp-page-ruler" aria-hidden="true"></div><div class="dp-canvas" id="top" data-section="00" style="min-height:800px">
 <nav class="dp-menu dp-menu--float dp-menu--site" aria-label="Main">
@@ -392,6 +397,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   <a class="dp-menu__item" href="#skills" data-key="s"><u>S</u>kills</a>
   <a class="dp-menu__item" href="#contact" data-key="c"><u>C</u>ontact</a>
   <span class="dp-menu__spacer"></span>
+  <a class="dp-menu__imo" href="imo/" title="IMO: in my opinion"><span>IMO</span><i aria-hidden="true">&nbsp;&rarr;</i></a>
   <span class="dp-menu__status"><span class="dp-dot"></span><span class="dp-menu__meter">§ 00/07 · 000%</span></span>
   <span class="dp-menu__progress" aria-hidden="true"></span>
 </nav>
