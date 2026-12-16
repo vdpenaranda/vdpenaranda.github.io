@@ -34,7 +34,7 @@
       '<div class="dp-window__body">' +
       '<p class="dp-consent__text" id="dp-consent-text">This site uses Google Analytics to see which pages people read. ' +
       'Analytics cookies are only stored if you accept. No ads, no selling data. ' +
-      '<a href="privacy.html">Privacy notice</a></p>' +
+      '<a href="/privacy.html">Privacy notice</a></p>' +
       '<p class="dp-consent__state dp-micro" aria-live="polite"></p>' +
       '<div class="dp-consent__actions">' +
       '<button type="button" class="dp-btn dp-btn--primary" data-choice="granted"><span><u>A</u>ccept</span></button>' +
