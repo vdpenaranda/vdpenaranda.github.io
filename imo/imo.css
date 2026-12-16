@@ -739,3 +739,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .imo #page > .dp-canvas { padding: 0 !important; height: 48px; min-height: 0; }
   .imo-wrap, .imo #page > .imo-wrap { padding-top: 24px; }
 }
+
+/* v11: the page wrapper is transparent on IMO pages (the aura sits on body::before), so isolating it
+   made the grain's multiply blend break the menu's frosted backdrop: text showed through it sharp while scrolling. */
+.imo .dp-canvas--page { isolation: auto; }
