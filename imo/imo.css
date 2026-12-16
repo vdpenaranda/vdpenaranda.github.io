@@ -743,3 +743,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* v11: the page wrapper is transparent on IMO pages (the aura sits on body::before), so isolating it
    made the grain's multiply blend break the menu's frosted backdrop: text showed through it sharp while scrolling. */
 .imo .dp-canvas--page { isolation: auto; }
+
+/* Grain stays fixed to the viewport: Safari redrew the page-tall grain layer in tiles while scrolling and showed them as a dark film. */
+.dp-canvas--page::after { position: fixed; }

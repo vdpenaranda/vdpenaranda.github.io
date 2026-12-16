@@ -386,6 +386,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .dp-menu__imo:hover, .dp-menu__imo:focus-visible { background: var(--select); color: var(--on-select); }
 .dp-menu__imo i { font-style: normal; }
 @media (max-width: 860px) { .dp-menu__imo { border-right: none; padding: var(--space-2) 6px; } .dp-menu__imo i { display: none; } .dp-menu--site .dp-menu__item { padding: var(--space-2) 5px; } }
+
+/* Grain stays fixed to the viewport: Safari redrew the page-tall grain layer in tiles while scrolling and showed them as a dark film. */
+.dp-canvas--page::after { position: fixed; }
 </style></head><body>
 <main id="page" class="dp-canvas dp-canvas--page"><div class="dp-page-dots" aria-hidden="true"></div><div class="dp-page-ruler" aria-hidden="true"></div><div class="dp-canvas" id="top" data-section="00" style="min-height:800px">
 <nav class="dp-menu dp-menu--float dp-menu--site" aria-label="Main">
