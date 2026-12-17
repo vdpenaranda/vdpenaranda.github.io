@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds imo/index.html and imo/sara-duterte-verdict/index.html for vdpenaranda.github.io."""
+"""Builds imo/index.html, imo/sara-duterte-verdict/index.html and imo/desert-chant/index.html for vdpenaranda.github.io."""
 import html, json, os, sys
 # Repo root: first argument, or the folder above tools/ by default.
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -697,6 +697,38 @@ document.addEventListener('click',ev=>{{const a=ev.target.closest('a[href^="#src
 '''
 open(f'{ROOT}/imo/sara-duterte-verdict/index.html', 'w').write(entry)
 
+# ─────────────────────────── IMO-002: DESERT CHANT ───────────────────────────
+# Body and figure script live in tools/desert_chant/ (body.html, script.js); styles are in imo/imo.css.
+DC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'desert_chant')
+DC_SLUG = '/imo/desert-chant/'
+DC_CANON = 'https://vdpenaranda.github.io' + DC_SLUG
+DC_H = 'The voice that endures: why "Desert Chant" gives us chills'
+DC_TITLE = DC_H + ' · IMO · Dave Peñaranda'
+DC_DESC = "I don't understand a word of it, and it still gave me chills. A guess at the Chakobsa lyrics, a look at how the track is built, and why it hits so hard."
+DC_LD = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": DC_H,
+                    "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Person", "name": "Dave Peñaranda", "url": "https://vdpenaranda.github.io/"},
+                    "mainEntityOfPage": DC_CANON, "isPartOf": {"@type": "Blog", "name": "IMO", "url": "https://vdpenaranda.github.io/imo/"}}, ensure_ascii=False)
+DC_BODY = open(os.path.join(DC_DIR, 'body.html')).read()
+DC_JS = open(os.path.join(DC_DIR, 'script.js')).read()
+DC_TAIL_JS = r"""/* TOC highlight */
+(()=>{const links=[...document.querySelectorAll('.imo-index a[href^="#"]:not(.imo-index__src)')],secs=links.map(a=>document.querySelector(a.hash)),meter=document.querySelector('[data-meter]');
+function upd(){let i=-1;secs.forEach((s,j)=>{if(s&&s.getBoundingClientRect().top<160)i=j});links.forEach((a,j)=>a.toggleAttribute('aria-current',j===i));
+const h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;if(meter)meter.textContent='§ '+String(Math.max(0,i+1)).padStart(2,'0')+'/'+String(links.length).padStart(2,'0')+' · '+String(Math.round(p*100)).padStart(3,'0')+'%'}
+addEventListener('scroll',upd,{passive:true});upd()})();
+/* citations open the source list and flash the cited entry */
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#src-"],a[href="#sources"]');if(!a)return;const d=document.getElementById('sources');if(d)d.open=true;const t=document.querySelector(a.getAttribute('href'));if(!t)return;ev.preventDefault();history.pushState(null,'',a.getAttribute('href'));t.scrollIntoView({block:t.tagName==='LI'?'center':'start'});if(t.tagName==='LI'){t.classList.remove('imo-flash');void t.offsetWidth;t.classList.add('imo-flash')}});
+"""
+DC_TOP = """<body class="imo">
+<a class="dp-btn" href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='16px';this.style.top='80px';this.style.zIndex=100" onblur="this.style.left='-9999px'">Skip to article</a>
+<main id="page" class="dp-canvas dp-canvas--page"><div class="dp-page-dots" aria-hidden="true"></div>
+<div class="dp-canvas" style="padding:0">
+"""
+dc_entry = (head(DC_TITLE, DC_DESC, DC_CANON, 'article', f'<meta property="article:published_time" content="2026-12-17"><script type="application/ld+json">{DC_LD}</script>\n')
+    + DC_TOP + menu('entry') + '\n</div>\n<div class="imo-wrap" id="main">\n\n' + DC_BODY + '</article>\n</div>\n'
+    + foot('IMO-002') + '\n</main>\n' + COMMON_JS + '\n<script>\n' + DC_JS + DC_TAIL_JS + '</script>\n</body></html>\n')
+os.makedirs(f'{ROOT}/imo/desert-chant', exist_ok=True)
+open(f'{ROOT}/imo/desert-chant/index.html', 'w').write(dc_entry)
+
 # ─────────────────────────── INDEX ───────────────────────────
 idx = head('IMO · In my opinion · Dave Peñaranda', 'IMO, short for "in my opinion": longer takes by Dave Peñaranda on politics, art, films, music and whatever else.', 'https://vdpenaranda.github.io/imo/') + f'''<body class="imo">
 <main id="page" class="dp-canvas dp-canvas--page"><div class="dp-page-dots" aria-hidden="true"></div>
@@ -709,12 +741,18 @@ idx = head('IMO · In my opinion · Dave Peñaranda', 'IMO, short for "in my opi
   <p class="dp-hero__prompt">C:\\DP.SYS\\IMO&gt; <b>dir /o-d</b></p>
   <h1 class="imo-title imo-title--idx">IMO<span class="imo-title__tag"><span class="imo-hl">[in my opinion]</span><span class="dp-cursor" aria-hidden="true"></span></span></h1>
   <p class="imo-dek">Longer takes on politics, art, films, music and whatever else I can't stop thinking about. Opinions are mine; sources are linked.</p>
-  <div class="imo-byline dp-micro"><span>Dave Peñaranda</span><span>Metro Manila · UTC+8</span><span>1 entry</span></div>
+  <div class="imo-byline dp-micro"><span>Dave Peñaranda</span><span>Metro Manila · UTC+8</span><span>2 entries</span></div>
 </header>
 <section class="imo-fig" style="margin-top:40px" aria-label="Entries">
   {corners()}
-  <div class="dp-window"><div class="dp-window__bar"><span class="dp-window__title">ENTRIES.DIR</span><span class="dp-window__meta">1 FILE</span></div>
+  <div class="dp-window"><div class="dp-window__bar"><span class="dp-window__title">ENTRIES.DIR</span><span class="dp-window__meta">2 FILES</span></div>
   <div class="dp-window__body" style="padding:0"><ul class="imo-list">
+    <li class="imo-entry"><a href="/imo/desert-chant/">
+      <span class="dp-mono dp-muted" style="font-size:13px">2026-12-17<br>IMO-002</span>
+      <span><span class="imo-entry__t">The voice that endures: why "Desert Chant" gives us chills</span>
+      <span class="imo-entry__d">I don't understand a word of it, and it still gave me chills. A guess at the Chakobsa lyrics, a look at how the track is built, and why it hits so hard.</span>
+      <span class="imo-entry__tags dp-micro"><span class="dp-slash">Music &amp; film</span><span class="dp-slash">Audio analysis</span><span class="dp-slash">7 min</span></span></span>
+      <span class="dp-mono" aria-hidden="true">→</span></a></li>
     <li class="imo-entry"><a href="/imo/sara-duterte-verdict/">
       <span class="dp-mono dp-muted" style="font-size:13px">2026-12-16<br>IMO-001</span>
       <span><span class="imo-entry__t">Fourteen of fourteen: my read on the Sara Duterte verdict</span>

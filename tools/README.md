@@ -1,8 +1,9 @@
 # IMO page tools
 
-The IMO pages (`imo/index.html` and `imo/sara-duterte-verdict/index.html`) are generated. Edit the builder, not the HTML.
+The IMO pages (`imo/index.html`, `imo/sara-duterte-verdict/index.html` and `imo/desert-chant/index.html`) are generated. Edit the builder, not the HTML.
 
 - `build_imo.py`: all post text, the senator table (`S`), roll-call order (`ORDER`), sources (`SOURCES`) and the simulator. Cite a source in the text with `c("part of its title")`; each phrase must match exactly one source title.
+- `desert_chant/`: body (`body.html`) and figure script (`script.js`) for IMO-002, read by `build_imo.py`.
 - `preview_imo.py`: makes self-contained preview copies to open in a browser before publishing.
 
 ```bash
