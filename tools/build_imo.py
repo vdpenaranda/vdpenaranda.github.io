@@ -136,7 +136,8 @@ const menu=document.querySelector('.dp-menu--site'),meter=document.querySelector
 function upd(){const h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;menu.style.setProperty('--scroll',p);if(meter)meter.textContent='IMO · '+String(Math.round(p*100)).padStart(3,'0')+'%'}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
 </script>
-<script src="/assets/consent.js" defer></script>'''
+<script src="/assets/consent.js" defer></script>
+<script src="/assets/cursor.js" defer></script>'''
 
 # ─────────────────────────── ENTRY ───────────────────────────
 rows = []
