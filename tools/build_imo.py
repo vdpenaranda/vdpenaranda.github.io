@@ -62,7 +62,7 @@ ORDER = ['aquino','acayetano','pcayetano','ejercito','escudero','go','hontiveros
 e = html.escape
 
 SECS = [('case','The case','CASE.TXT'),('threshold','The threshold','THRESHOLD.TXT'),('politics','The politics','POLITICS.TXT'),
-        ('imee','The Imee question','TROJAN.LOG'),('simulator','Vote simulator','VOTE-SIM.EXE'),('senators','Senator by senator','SENATORS.DIR'),('verdict','My call','VERDICT.TXT'),('why','Why it matters','WHY.TXT')]
+        ('imee','The Imee question','TROJAN.LOG'),('simulator','Vote simulator','VOTE-SIM.EXE'),('senators','Senator by senator','SENATORS.DIR'),('verdict','My call','VERDICT.TXT'),('why','Why it matters','WHY.TXT'),('ps','Postscript','POSTSCRIPT.TXT'),('after','What it asks of us','AFTER.TXT')]
 def sec(i, title_html):
     sid, short, fname = SECS[i-1]
     n = f'{i:02d}'
@@ -151,6 +151,20 @@ SIM_DATA = json.dumps([{'id': s[0], 'n': s[1], 'b': s[2], 'al': s[3], 'f': s[4],
 PLAB = json.dumps({k: v[0] for k, v in P.items()})
 
 SOURCES = [
+ ('Daily Guardian – Senate votes 15-4-1 to convict', 'https://www.dailyguardian.com.ph/blog/senate-votes-15-4-1-to-convict-vice-president-sara-duterte'),
+ ('3News – Senate convicts Vice-President, removing her from office', 'https://3news.com/news/world/sara-duterte-convicted-senate-impeachment'),
+ ('Philstar – Convicted, removed from office in historic vote', 'https://www.philstar.com/headlines/2026/12/17/2577479/sara-duterte-convicted-removed-office-historic-impeachment-vote'),
+ ('Manila Times – Sara Duterte convicted (Dec 17)', 'https://www.manilatimes.net/2026/12/17/news/sara-duterte-convicted/2493290'),
+ ('Manila Times – Escudero: guilty verdict means removal and disqualification', 'https://www.manilatimes.net/2026/12/17/news/escudero-guilty-verdict-means-removal-disqualification-from-public-office-for-duterte-14-votes-needed-for-conviction/2493228'),
+ ('Rappler – How senator-judges voted', 'https://www.rappler.com/philippines/how-senator-judges-voted-sara-duterte-impeachment-trial/'),
+ ('GMA – Senate reaches 14 votes to convict', 'https://www.gmanetwork.com/news/topstories/nation/1012946/senate-reaches-14-votes-to-convict-sara-duterte/story/'),
+ ('Manila Bulletin – How vice presidential succession works', 'https://mb.com.ph/2026/12/10/how-does-vice-presidential-succession-work-in-the-philippines'),
+ ('Tribune – Marcos seen picking new VP from House', 'https://tribune.net.ph/2026/12/09/marcos-seen-picking-new-vp-from-house'),
+ ("SCMP – Marcos eyes 'pro-Philippines' successor", 'https://www.scmp.com/week-asia/politics/article/3377251/marcos-eyes-pro-philippines-successor-ahead-sara-dutertes-impeachment-ruling'),
+ ('Rappler – Escudero votes to convict, cites SALN discrepancies', 'https://www.rappler.com/philippines/chiz-escudero-votes-convict-sara-duterte-saln-discrepancies/'),
+ ('PNA – Pia Cayetano votes guilty despite objections to process', 'https://www.pna.gov.ph/article/pia-cayetano-votes-guilty-despite-objections-to-impeachment-process'),
+ ('Tribune – Cayetano siblings split on the verdict', 'https://tribune.net.ph/2026/12/17/cayetanos-split-on-sara-impeach-vote'),
+ ('Rappler – Emotional Zubiri casts crucial 14th vote', 'https://www.rappler.com/philippines/emotional-migz-zubiri-vote-convict-sara-duterte-impeachment-trial/'),
  ('Inquirer – Live updates, Dec 16', 'https://inquirer.net/499009/live-updates-sara-duterte-impeachment-trial-dec-16-2026'),
  ('Manila Times – Senate sets final week of trial', 'https://www.manilatimes.net/2026/12/12/news/senate-impeachment-court-sets-final-week-of-vp-duterte-trial/2488844'),
  ('Inquirer – Court amends threshold ruling', 'https://newsinfo.inquirer.net/2310048/senate-impeachment-court-reduces-conviction-threshold'),
@@ -251,12 +265,28 @@ for bloc, label in (('maj', 'Majority bloc · 14 · needs all 14 to convict'), (
         rows.append(f'<tr id="s-{sid}"><td>{e(name)}</td><td>{e(al)}</td><td>{e(fac)}{c(*SCITE[sid])}</td><td>{chip(p)}<br><span class="dp-muted" style="font-size:13px">{e(why)}</span></td></tr>')
 TABLE = '\n'.join(rows)
 
+# Actual votes, Dec 17 (15-4-1).
+ACTUAL = {sid: 'c' for sid in ORDER}
+ACTUAL.update({'go': 'a', 'padilla': 'a', 'imarcos': 'a', 'cvillar': 'a', 'acayetano': 'x'})
+VLAB = {'c': 'Guilty', 'a': 'Not guilty', 'x': 'Mistrial · abstain'}
+SN = {sid: (name, v) for sid, name, b, al, fac, p, v, why in S}
+def vcard(i, sid):
+    name, mine = SN[sid]; act = ACTUAL[sid]
+    short = name.replace('Panfilo', 'Ping').replace('Juan Miguel', 'Migz')
+    hit = (mine == act)
+    return (f'<li class="imo-vote imo-vote--{act}" data-v="{act}" data-n="{e(short)}"><span class="imo-vote__n dp-mono">{i:02d}</span>'
+            f'<b class="imo-vote__name">{e(short)}</b><span class="imo-vote__v">{VLAB[act]}</span>'
+            f'<span class="imo-vote__mine dp-mono" title="My projection">my call {"✓" if hit else "✗"}</span></li>')
+VOTEGRID = '\n'.join(vcard(i, sid) for i, sid in enumerate(ORDER, 1))
+VBAR = ''.join(f'<i class="{c}"></i>' for c in ['c'] * 15 + ['x'] + ['a'] * 4) + '<span class="imo-tick" style="left:calc(70% - 1px)"><span>← 14 to convict</span></span><span class="imo-tick imo-tick--r" style="left:calc(65% + 1px)"><span>7 to acquit →</span></span>'
+MISSES = sum(1 for sid in ORDER if SN[sid][1] != ACTUAL[sid])
+
 SLUG = '/imo/sara-duterte-verdict/'
 CANON = 'https://vdpenaranda.github.io' + SLUG
 TITLE = 'Fourteen of fourteen: my read on the Sara Duterte verdict · IMO · Dave Peñaranda'
 DESC = 'The evidence favors the prosecution. The arithmetic favors the Vice President. My senator-by-senator read before the December 17, 2026 Senate vote, with an interactive vote simulator.'
 LD = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Fourteen of fourteen: my read on the Sara Duterte verdict",
-                 "datePublished": "2026-12-16", "author": {"@type": "Person", "name": "Dave Peñaranda", "url": "https://vdpenaranda.github.io/"},
+                 "datePublished": "2026-12-16", "dateModified": "2026-12-17", "author": {"@type": "Person", "name": "Dave Peñaranda", "url": "https://vdpenaranda.github.io/"},
                  "mainEntityOfPage": CANON, "isPartOf": {"@type": "Blog", "name": "IMO", "url": "https://vdpenaranda.github.io/imo/"}}, ensure_ascii=False)
 
 entry = head(TITLE, DESC, CANON, 'article', f'<meta property="article:published_time" content="2026-12-16"><script type="application/ld+json">{LD}</script>\n') + f'''<body class="imo">
@@ -292,9 +322,10 @@ entry = head(TITLE, DESC, CANON, 'article', f'<meta property="article:published_
 
 <nav class="imo-index" aria-label="On this page"><span class="dp-micro imo-index__h">INDEX</span><ol>
   <li><a href="#case">The case</a></li><li><a href="#threshold">Threshold</a></li><li><a href="#politics">Politics</a></li><li><a href="#imee">The Imee question</a></li>
-  <li><a href="#simulator">Simulator</a></li><li><a href="#senators">Senators</a></li><li><a href="#verdict">My call</a></li><li><a href="#why">Why it matters</a></li></ol><a class="dp-micro imo-index__src" href="#sources">Sources →</a></nav>
+  <li><a href="#simulator">Simulator</a></li><li><a href="#senators">Senators</a></li><li><a href="#verdict">My call</a></li><li><a href="#why">Why it matters</a></li><li><a href="#ps">Postscript</a></li><li><a href="#after">What it asks of us</a></li></ol><a class="dp-micro imo-index__src" href="#sources">Sources →</a></nav>
 
 <article class="imo-prose">
+<p class="imo-note"><b class="dp-mono" style="font-weight:600">Update, Dec 17.</b> The Senate convicted her, 15–4 with one abstention. My call below was wrong; <a href="#ps">the postscript</a> says where.{c("15-4-1")}</p>
 <p class="imo-note"><b class="dp-mono" style="font-weight:600">Read this first.</b> No senator-judge has said how they will vote. Every projection below is my own reading of public records, statements and politics. I wrote this on December 16, 2026, before the verdict. If you are reading after December 17, the result is already known, and this page stays as written so you can see how my reasoning held up.</p>
 
 <p>For most of this trial I assumed the question was whether the prosecution could prove its case. I no longer think that is the question. The evidence on the one remaining charge is strong. The defense never gave a full accounting of the money. And yet I think Vice President Sara Duterte is more likely than not to be acquitted, because <strong>conviction needs a 14–0 sweep of a 14-member majority</strong>. One defection is enough to save her.{c("amends threshold ruling","lowers conviction threshold")}</p>
@@ -319,7 +350,7 @@ entry = head(TITLE, DESC, CANON, 'article', f'<meta property="article:published_
 <figure class="imo-fig" id="fig-scale">
   {corners()}
   <div class="dp-window">
-    <div class="dp-window__bar"><span class="dp-window__title">FIG. 1 · SCALE.DAT</span><span class="dp-window__meta">FIG 1/5</span></div>
+    <div class="dp-window__bar"><span class="dp-window__title">FIG. 1 · SCALE.DAT</span><span class="dp-window__meta">FIG 1/6</span></div>
     <div class="dp-window__body">
       <p class="dp-micro" style="margin:0 0 16px">What each side put on the table, in pesos, drawn to the same linear scale</p>
       <div class="imo-bars" role="img" aria-label="Bar chart. Prosecution upper estimate over 1.5 billion pesos; prosecution base figure 817.87 million pesos; disclosed dollar accounts about 0.85 million pesos, roughly one-thousandth of the base figure.">
@@ -346,7 +377,7 @@ entry = head(TITLE, DESC, CANON, 'article', f'<meta property="article:published_
 <figure class="imo-fig" id="fig-threshold">
   {corners()}
   <div class="dp-window">
-    <div class="dp-window__bar"><span class="dp-window__title">FIG. 2 · THRESHOLD.EXE</span><span class="dp-window__meta">FIG 2/5</span></div>
+    <div class="dp-window__bar"><span class="dp-window__title">FIG. 2 · THRESHOLD.EXE</span><span class="dp-window__meta">FIG 2/6</span></div>
     <div class="dp-window__body">
       <div class="imo-calc">
         <div>
@@ -386,7 +417,7 @@ entry = head(TITLE, DESC, CANON, 'article', f'<meta property="article:published_
 <figure class="imo-fig" id="fig-polls">
   {corners()}
   <div class="dp-window">
-    <div class="dp-window__bar"><span class="dp-window__title">FIG. 3 · POLLS.DAT</span><span class="dp-window__meta">FIG 3/5</span></div>
+    <div class="dp-window__bar"><span class="dp-window__title">FIG. 3 · POLLS.DAT</span><span class="dp-window__meta">FIG 3/6</span></div>
     <div class="dp-window__body">
       <ul class="imo-legend" style="margin-bottom:16px"><li><span class="imo-sw" style="background:var(--v-lc)"></span>Convict</li><li><span class="imo-sw" style="background:var(--v-sw)"></span>Undecided / other</li><li><span class="imo-sw" style="background:var(--v-la)"></span>Acquit</li><li><span class="imo-sw" style="background:repeating-linear-gradient(135deg,var(--v-sw) 0 3px,transparent 3px 7px)"></span>Not reported</li></ul>
       <div class="imo-bars imo-polls">
@@ -410,7 +441,7 @@ entry = head(TITLE, DESC, CANON, 'article', f'<meta property="article:published_
 <figure class="imo-fig" id="fig-imee">
   {corners()}
   <div class="dp-window">
-    <div class="dp-window__bar"><span class="dp-window__title">FIG. 4 · TROJAN.LOG</span><span class="dp-window__meta"><span class="imo-meta-n">FIG 4/5 · </span>UNVERIFIED</span></div>
+    <div class="dp-window__bar"><span class="dp-window__title">FIG. 4 · TROJAN.LOG</span><span class="dp-window__meta"><span class="imo-meta-n">FIG 4/6 · </span>UNVERIFIED</span></div>
     <div class="dp-window__body">
       <div class="imo-ledger">
         <div><p class="dp-micro imo-ledger__h"><span class="dp-index">+</span> Why people suspect it</p><ul class="dp-list">
@@ -443,7 +474,7 @@ entry = head(TITLE, DESC, CANON, 'article', f'<meta property="article:published_
   <figure class="imo-fig" id="fig-sim" style="margin-top:0">
   {corners()}
   <div class="dp-window">
-    <div class="dp-window__bar"><span class="dp-window__title">FIG. 5 · VOTE-SIM.EXE</span><span class="dp-window__meta"><span class="imo-meta-n">FIG 5/5 · </span>20 SEATS</span></div>
+    <div class="dp-window__bar"><span class="dp-window__title">FIG. 5 · VOTE-SIM.EXE</span><span class="dp-window__meta"><span class="imo-meta-n">FIG 5/6 · </span>20 SEATS</span></div>
     <div class="dp-window__body">
       <div class="imo-sim__tools" role="group" aria-label="Scenarios">
         <span class="dp-micro">Load</span>
@@ -512,6 +543,46 @@ entry = head(TITLE, DESC, CANON, 'article', f'<meta property="article:published_
 {sec(8,'Why this matters beyond the 20 votes')}
 <p>Tomorrow, 20 senators decide whether the second-highest official in the land has to answer for wealth the prosecution says she can't explain: ₱817.87 million, by its forensic accountant's count.{c("refutes ₱817.87M","Week 17")} The vote will feel like it belongs to them. It doesn't. Public office is a public trust, and impeachment is the one tool the Constitution gives us to make the powerful explain themselves while they still hold office. If it only works when the numbers suit whoever controls the Senate, it isn't accountability; it's politics with a gavel. That holds whether you believe the Vice President is guilty or that she's being targeted. Either way, the verdict tells us whether our institutions can weigh evidence on its merits, or whether every question of public trust will be settled by alliances drawn up for 2028.</p>
 <p>That's why talking about it matters: at the dinner table, on social media, in the comment sections we usually scroll past. Senators are politicians, and politicians count. In one December poll, 61% of respondents said the Vice President's answers were unclear.{c("Tangere")} When people can't get a clear story, a vote can turn on loyalty instead of evidence. When they read the reports, follow the money, and ask their senators how they'll vote and why, a roll call becomes something a senator has to defend later. Whatever happens on December 17, the habit of paying attention is the part we keep. Every official who comes after will be watching to see whether we did.</p>
+
+{sec(9,'Postscript, December 17: I was wrong')}
+<p>The Senate convicted Vice President Sara Duterte on the one remaining charge, unexplained wealth. The vote was <strong>15 guilty, 4 not guilty, 1 abstention</strong>, one more than the 14 needed. Senate President Gatchalian voted last and cast the fifteenth guilty vote. She was removed from office and, following the precedent of the 2012 Corona trial, permanently barred from public office.{c("15-4-1","removing her from office","Convicted, removed","guilty verdict means removal")} Early reports put the count at 14–4–1; later reports account for all 20 senators.{c("Sara Duterte convicted (Dec 17)")}</p>
+
+<figure class="imo-fig" id="fig-votes">
+  <div class="dp-window">
+    <div class="dp-window__bar"><span class="dp-window__title">FIG. 6 · VERDICT.LOG</span><span class="dp-window__meta"><span class="imo-meta-n">FIG 6/6 · </span>15–4–1</span></div>
+    <div class="dp-window__body">
+      <p class="dp-micro" style="margin:0 0 12px">How the 20 voted, in roll-call order · 14 needed to convict</p>
+      <div class="imo-sim__ctl"><button type="button" class="dp-btn dp-btn--primary" data-vroll>▶ Replay the roll call</button></div>
+      <div class="imo-tally" style="margin-top:0">
+        <div class="imo-tally__bar" data-vbar aria-hidden="true">{VBAR}</div>
+        <div class="imo-verdict"><span class="imo-verdict__score" data-vscore aria-live="polite">15–4</span><span class="imo-verdict__call" data-vcall data-k="c">Convicted</span></div>
+        <p class="imo-roll" data-vtext>15 guilty, 4 not guilty, 1 abstention. Press replay to watch it unfold, vote by vote.</p>
+      </div>
+      <ol class="imo-votes" data-votes>
+{VOTEGRID}
+      </ol>
+      <p class="dp-micro imo-votes__out">Did not vote (excluded from the count): Ronald dela Rosa · Jinggoy Estrada · Loren Legarda · Rodante Marcoleta</p>
+    </div>
+  </div>
+  <figcaption class="imo-cap"><p>Gatchalian, voting last as Senate President, cast the fifteenth guilty vote. "My call" compares each vote with my projection from §06: I missed {MISSES} of 20.</p><span class="dp-micro">Sources: Daily Guardian, 3News, GMA, Tribune, PNA, Rappler{c("15-4-1","removing her from office","Senate reaches 14 votes","Cayetano siblings","Pia Cayetano votes guilty","cites SALN discrepancies","How senator-judges voted")}</span></figcaption>
+</figure>
+<p>My call was 12–8 to acquit, with acquittal at roughly 60–65%. That was wrong, and here is where:</p>
+<ul class="imo-list">
+<li><b>Escudero voted guilty.</b> I made him the most likely majority defector because he had argued that 16 votes were needed. He voted to convict, citing the discrepancies in her asset declarations.{c("cites SALN discrepancies")}</li>
+<li><b>Mark Villar voted guilty.</b> I gave him to acquittal on family ties. He stayed with the majority that had lowered the threshold.{c("How senator-judges voted")}</li>
+<li><b>The minority split.</b> I treated the six as one bloc, and that was my biggest structural mistake. Pia Cayetano, the only minority member to convict, voted guilty over the gaps between her financial records and her asset declarations, while still calling the trial a "cloud of persecution." I had assumed she would vote with her brother. Alan Peter Cayetano said he could neither acquit nor convict and voted for a mistrial, which was counted as the lone abstention. The four not-guilty votes came from Bong Go, Robin Padilla, Imee Marcos and Camille Villar.{c("Pia Cayetano votes guilty","Cayetano siblings","Senate reaches 14 votes","How senator-judges voted")}</li>
+<li><b>The trojan horse never showed up.</b> Imee voted to acquit, as her public record suggested. That part of my read held.{c("Senate reaches 14 votes")}</li>
+</ul>
+<p><b>The horse I didn't watch.</b> I wrote that "the whole case comes down to whether one senator in the majority breaks away." None did. The majority held, all fourteen, and Migz Zubiri, near the end of the alphabet, cast the fourteenth guilty vote that crossed the threshold before Gatchalian made it fifteen.{c("Emotional Zubiri")} The break came from the side I wasn't watching. There was a trojan horse in the minority after all, just not the one I had named: Pia Cayetano crossed over, and her vote turned a bare minimum into a margin.{c("Pia Cayetano votes guilty")}</p>
+<p><b>Shout-outs.</b> On Reddit, Mark Villar was crowned MVP, as in "Mark Villar Pogi," as one commenter put it. He broke with his sister twice, first on the threshold and then on the verdict.{c("A Villar split","How senator-judges voted")} My MVP, the most valuable kind, is Zubiri. He told the court that many in Bukidnon and across Mindanao were counting on his vote, that loving Mindanao did not mean abandoning his duty, and that he could not accept her explanations of her wealth. He voted on the evidence, not on what would have been easier at home.{c("Emotional Zubiri")}</p>
+<p>What I underweighted was the evidence. I wrote that an impeachment is "a political judgment wearing a judge's robe, and the evidence is not what decides it." On this vote, two senators I had counted on the other side, Escudero and Pia Cayetano, said the asset declarations decided theirs. I'm leaving everything above as written, so you can see exactly how I reasoned and where it broke.</p>
+
+{sec(10,'What the verdict asks of us now')}
+<p>The Senate has convicted and removed a sitting vice president. Whatever you think of the result, the institution did the thing it so often seemed unable to do: it heard the evidence, counted the votes in public, and accepted what the count said. That matters beyond this one case. Every future official with unexplained wealth now knows the process can finish. But the Senate's own record is not clean. It got here by lowering the threshold after four of its members were detained, in hiding or abroad facing an arrest warrant, and in the middle of fights over who would lead it.{c("amends threshold ruling","What if Bato","leadership fight")} If senators want this verdict to read as principle rather than numbers, they will have to apply the same standard the next time the accused is one of their allies.</p>
+<p>The vice presidency is now empty, and the Constitution does not fill it automatically. President Marcos nominates a replacement from among the members of the Senate and the House, and both chambers must confirm the choice, each voting separately.{c("succession works")} Names are already circulating, among them Speaker Bojie Dy and Senate President Gatchalian. No one has been nominated yet.{c("new VP from House","Names floated for VP")} Watch this closely. A vice president chosen by a few hundred legislators rather than by a national vote needs to earn the public's trust through scrutiny, not inherit it through alliances.</p>
+<p>For the administration, this is a political win, and it should be treated as a test rather than a trophy. The Palace says it wants a "pro-Filipino" successor; the public should ask what that means in concrete terms.{c("pro-Philippines")} The same questions raised during this trial also apply to those in power: the claims about payments to lawmakers and the budget insertions.{c("Toby Tiangco: I received","Senators deny alleged")} The new standard for accountability only holds if it applies to everyone, including whoever is in power.</p>
+<p>For the rest of us, I understand the celebration. I'm happy too that so many of us kept our own tallies on livestreams and watched the count land where the evidence pointed. It felt like the system doing what it was built to do: protect the people it serves. But a verdict is not the end of vigilance, it's a reason to keep at it. Keep reading the records, ask your senators how they voted and why, and show up when the next case comes. Remember too that many of us, in Mindanao and elsewhere, are grieving today rather than celebrating. We are different people, and we should accept that. But we are one country, and that means the hurt of our fellow Filipinos is ours too. Mocking it is how the divide gets deeper; listening is how we close it.</p>
+<p>That includes us. Challenge other people's views, and challenge your own. I got this vote wrong because I trusted the political arithmetic more than the evidence. Ask yourself whether you would accept the same process, the same threshold and the same evidence if the accused were someone you voted for. If the answer is yes, you're defending a principle. If not, you're celebrating a side. The system worked this time because enough people were watching. It will only keep working if we keep watching, ourselves included.</p>
 
 <div class="imo-endnote"><p class="dp-micro" style="margin:0 0 8px">IMO · Disclosure</p><p style="margin:0">This is opinion and analysis, not reporting. I have no inside source and no stake in either side. Facts are drawn from the published reports below, and each one carries a numbered link to its source. The one exception is the Reddit post behind §04, which is linked but flagged as unverified; where reports conflicted, I've said so or gone with the majority of sources. Projections are judgment calls and can be wrong.</p></div>
 
@@ -595,6 +666,24 @@ document.addEventListener('focusin',e=>{{const el=e.target.closest('[data-tip]')
 document.addEventListener('pointerdown',e=>{{const el=e.target.closest('.imo-bar[data-tip]');if(el&&e.pointerType!=='mouse'){{show(el,e.clientX,e.clientY);setTimeout(hide,3200)}}}});
 addEventListener('scroll',()=>{{if(cur&&!cur.matches(':focus'))hide()}},{{passive:true}});
 document.querySelectorAll('.imo-bar[data-tip]').forEach(b=>b.tabIndex=0);}})();
+
+/* Figure 6: replay the actual roll call */
+(()=>{{const fig=document.getElementById('fig-votes');if(!fig)return;
+const btn=fig.querySelector('[data-vroll]'),cells=[...fig.querySelectorAll('[data-vbar] > i')],cards=[...fig.querySelectorAll('[data-votes] > li')],
+score=fig.querySelector('[data-vscore]'),call=fig.querySelector('[data-vcall]'),txt=fig.querySelector('[data-vtext]'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+const VL={{c:'GUILTY',a:'NOT GUILTY',x:'MISTRIAL · ABSTAIN'}};let timer=null,n=0;
+function paint(k){{const done=cards.slice(0,k),c=done.filter(x=>x.dataset.v==='c').length,a=done.filter(x=>x.dataset.v==='a').length,x=k-c-a;
+cells.forEach((el,i)=>{{el.className=i<c?'c':i>=20-a?'a':(i>=c&&i<c+x)?'x':''}});
+cards.forEach((el,i)=>{{el.classList.toggle('is-pending',i>=k);el.classList.toggle('is-calling',i===k-1&&k<20)}});
+score.textContent=c+'–'+a;if(c>=14){{call.dataset.k='c';call.textContent='Convicted'}}else{{call.dataset.k='n';call.textContent=k?'Voting…':'Roll call'}}return {{c,a,x}}}}
+function stop(){{clearInterval(timer);timer=null;btn.textContent='▶ Replay the roll call'}}
+btn.addEventListener('click',()=>{{if(timer){{stop();paint(20);txt.textContent='15 guilty, 4 not guilty, 1 abstention.';return}}
+n=0;paint(0);btn.textContent='■ Stop';txt.textContent='The clerk calls the roll, alphabetically; the Senate President votes last.';
+timer=setInterval(()=>{{n++;const el=cards[n-1],t=paint(n);
+let m=String(n).padStart(2,'0')+'/20 · '+el.dataset.n+': '+VL[el.dataset.v]+' · running '+t.c+'–'+t.a+(t.x?'–'+t.x:'');
+if(t.c===14&&el.dataset.v==='c')m+=' · the 14th guilty vote: conviction reached';
+if(n>=20){{m='Roll call complete: 15–4–1. Convicted, one vote over the bar.';stop()}}
+txt.textContent=m}},rm.matches?350:850)}});}})();
 
 /* TOC highlight */
 (()=>{{const links=[...document.querySelectorAll('.imo-index a[href^="#"]:not(.imo-index__src)')],secs=links.map(a=>document.querySelector(a.hash)),meter=document.querySelector('[data-meter]');
