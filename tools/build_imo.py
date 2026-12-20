@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds imo/index.html, imo/sara-duterte-verdict/index.html and imo/desert-chant/index.html for vdpenaranda.github.io."""
+"""Builds imo/index.html, imo/sara-duterte-verdict/index.html, imo/desert-chant/index.html and imo/frieren-episode-one/index.html for vdpenaranda.github.io."""
 import html, json, os, sys
 # Repo root: first argument, or the folder above tools/ by default.
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -730,6 +730,24 @@ dc_entry = (head(DC_TITLE, DC_DESC, DC_CANON, 'article', f'<meta property="artic
 os.makedirs(f'{ROOT}/imo/desert-chant', exist_ok=True)
 open(f'{ROOT}/imo/desert-chant/index.html', 'w').write(dc_entry)
 
+# ─────────────────────────── IMO-003: FRIEREN, EPISODE 1 ───────────────────────────
+# Body lives in tools/frieren/body.html; the illustration's animation is inline in the SVG.
+FR_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'frieren')
+FR_SLUG = '/imo/frieren-episode-one/'
+FR_CANON = 'https://vdpenaranda.github.io' + FR_SLUG
+FR_H = "Frieren's first episode isn't about the journey. It's about the time you thought you had."
+FR_TITLE = "Frieren and the time you thought you had · IMO · Dave Peñaranda"
+FR_DESC = "An elf cries at a funeral and doesn't know why. I did. On Frieren's first episode, and a friend I thought I'd always have time for."
+FR_LD = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": FR_H,
+                    "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Person", "name": "Dave Peñaranda", "url": "https://vdpenaranda.github.io/"},
+                    "mainEntityOfPage": FR_CANON, "isPartOf": {"@type": "Blog", "name": "IMO", "url": "https://vdpenaranda.github.io/imo/"}}, ensure_ascii=False)
+FR_BODY = open(os.path.join(FR_DIR, 'body.html')).read()
+fr_entry = (head(FR_TITLE, FR_DESC, FR_CANON, 'article', f'<meta property="article:published_time" content="2026-12-20"><script type="application/ld+json">{FR_LD}</script>\n')
+    + DC_TOP + menu('entry') + '\n</div>\n<div class="imo-wrap" id="main">\n\n' + FR_BODY + '</article>\n</div>\n'
+    + foot('IMO-003') + '\n</main>\n' + COMMON_JS + '\n<script>\n' + DC_TAIL_JS + '</script>\n</body></html>\n')
+os.makedirs(f'{ROOT}/imo/frieren-episode-one', exist_ok=True)
+open(f'{ROOT}/imo/frieren-episode-one/index.html', 'w').write(fr_entry)
+
 # ─────────────────────────── INDEX ───────────────────────────
 idx = head('IMO · In my opinion · Dave Peñaranda', 'IMO, short for "in my opinion": longer takes by Dave Peñaranda on politics, art, films, music and whatever else.', 'https://vdpenaranda.github.io/imo/') + f'''<body class="imo">
 <main id="page" class="dp-canvas dp-canvas--page"><div class="dp-page-dots" aria-hidden="true"></div>
@@ -742,12 +760,18 @@ idx = head('IMO · In my opinion · Dave Peñaranda', 'IMO, short for "in my opi
   <p class="dp-hero__prompt">C:\\DP.SYS\\IMO&gt; <b>dir /o-d</b></p>
   <h1 class="imo-title imo-title--idx">IMO<span class="imo-title__tag"><span class="imo-hl">[in my opinion]</span><span class="dp-cursor" aria-hidden="true"></span></span></h1>
   <p class="imo-dek">Longer takes on politics, art, films, music and whatever else I can't stop thinking about. Opinions are mine; sources are linked.</p>
-  <div class="imo-byline dp-micro"><span>Dave Peñaranda</span><span>Metro Manila · UTC+8</span><span>2 entries</span></div>
+  <div class="imo-byline dp-micro"><span>Dave Peñaranda</span><span>Metro Manila · UTC+8</span><span>3 entries</span></div>
 </header>
 <section class="imo-fig" style="margin-top:40px" aria-label="Entries">
   {corners()}
-  <div class="dp-window"><div class="dp-window__bar"><span class="dp-window__title">ENTRIES.DIR</span><span class="dp-window__meta">2 FILES</span></div>
+  <div class="dp-window"><div class="dp-window__bar"><span class="dp-window__title">ENTRIES.DIR</span><span class="dp-window__meta">3 FILES</span></div>
   <div class="dp-window__body" style="padding:0"><ul class="imo-list">
+    <li class="imo-entry"><a href="/imo/frieren-episode-one/">
+      <span class="dp-mono dp-muted" style="font-size:13px">2026-12-20<br>IMO-003</span>
+      <span><span class="imo-entry__t">Frieren's first episode isn't about the journey. It's about the time you thought you had.</span>
+      <span class="imo-entry__d">An elf cries at a funeral and doesn't know why. I did. On Frieren's first episode, and a friend I thought I'd always have time for.</span>
+      <span class="imo-entry__tags dp-micro"><span class="dp-slash">Anime &amp; grief</span><span class="dp-slash">Personal</span><span class="dp-slash">5 min</span></span></span>
+      <span class="dp-mono" aria-hidden="true">→</span></a></li>
     <li class="imo-entry"><a href="/imo/desert-chant/">
       <span class="dp-mono dp-muted" style="font-size:13px">2026-12-17<br>IMO-002</span>
       <span><span class="imo-entry__t">The voice that endures: why "Desert Chant" gives us chills</span>
