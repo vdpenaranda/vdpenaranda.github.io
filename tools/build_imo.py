@@ -794,4 +794,12 @@ idx = head('IMO · In my opinion · Dave Peñaranda', 'IMO, short for "in my opi
 </body></html>
 '''
 open(f'{ROOT}/imo/index.html', 'w').write(idx)
+
+# ─────────────────────────── SITEMAP ───────────────────────────
+# Adds every IMO entry to sitemap.xml and names it "IMO-NNN · Short title" in sitemap.xsl.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.dont_write_bytecode = True
+import build_sitemap
+build_sitemap.ROOT = ROOT
+build_sitemap.main()
 print('ok')
